@@ -221,8 +221,37 @@ def two_model(test, fincl, audit):
     earlier_ollama = sorted({json.loads((ROOT / f"results/generations/{m}__concept_tagging__{t}__s0.meta.json")
                                         .read_text(encoding="utf-8")).get("runtime") or "unrecorded"
                              for m, _ in TWO_MODELS for t, _ in TWO_TRACKS})
+    # every question with every answer, for the page's full list and a CSV beside the page
+    items = []
+    for k, u in enumerate(uids, 1):
+        it = test[u]
+        gold = it["gold"]["concepts"][0]
+        m = re.search(r"<context>(.*?)</context>", it["input"]["query"], re.S)
+        row = {"n": k, "uid": u, "value": it["input"]["entity"], "type": it["input"]["entity_type"],
+               "row": (m.group(1) if m else it["input"]["query"]).strip(), "gold": gold,
+               "gold_rank": cands[u].index(gold) + 1 if gold in cands[u] else None}
+        for mk, _ in TWO_MODELS:
+            for t, _ in TWO_TRACKS:
+                r = per[(mk, t)][u]
+                row[f"{mk}__{t}"] = {"pred": scorers.parse_concept(r["answer"]), "ok": bool(r["exact"])}
+        items.append(row)
+    write_items_csv(items)
     return {"rows": rows, "paired": paired, "examples": examples, "instruction": prompts.FINCL_INSTRUCTION,
-            "earlier_runtimes": earlier_ollama}
+            "earlier_runtimes": earlier_ollama, "items": items}
+
+
+def write_items_csv(items):
+    import csv
+    cols = ["n", "uid", "value", "type", "row", "gold", "gold_rank"]
+    runs = [(m, t) for m, _ in TWO_MODELS for t, _ in TWO_TRACKS]
+    names = {**dict(TWO_MODELS), **dict(TWO_TRACKS)}
+    with open(ROOT / "demo/two_model_items.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["question", "uid", "number", "number_type", "text_from_filing", "correct_concept", "rank_in_search_candidates"] +
+                   [f"{names[m]} {names[t]} {x}" for m, t in runs for x in ("answer", "correct")])
+        for it in items:
+            w.writerow([it[c] if it[c] is not None else "" for c in cols] +
+                       [v for m, t in runs for v in (it[f"{m}__{t}"]["pred"] or "", int(it[f"{m}__{t}"]["ok"]))])
 
 
 def calc_runs(audit):

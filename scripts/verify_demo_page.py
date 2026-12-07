@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from fineval import prompts, scorers, stats  # noqa: E402
 
 MODELS = ["qwen2.5-1.5b", "gemma2-2b", "qwen2.5-3b", "llama3.2-3b", "qwen2.5-7b", "mistral-7b", "llama3.1-8b"]
-NAMES = r"Qwen2\.5-1\.5B|Gemma-2-2B|Qwen2\.5-3B|Llama-3\.2-3B|Qwen2\.5-7B|Mistral-7B|Llama-3\.1-8B|GPT-4o"
+NAMES = r"Qwen2\.5-1\.5B|Gemma-2-2B|Qwen2\.5-3B|Llama-3\.2-3B|Qwen2\.5-7B|Mistral-7B|Llama-3\.1-8B|GPT-4o|Qwen2\.5"
 CONDS = ["closed", "tools_noorac", "tools_numeric", "tools"]
 PROFILED = ["closed", "tools_noorac", "tools"]
 
@@ -232,6 +232,28 @@ def main(page_path):
         ok("example 1 heading", "Example 1")
         ok("example 2 heading", "Example 2")
         ok("quantisation", "4-bit")
+        # the full list: every question with its gold concept, its rank and both Search answers, recomputed here
+        need(f"All {len(uids)} questions" in page, "the full question list heading is missing")
+        rows = [l.split("\t")[1:] for l in page.splitlines() if l.count("\t") >= 7]  # each cell starts with a tab
+        by_n = {r[0].strip(): r for r in rows if r[0].strip().isdigit()}
+        for k, u in enumerate(uids, 1):
+            r = by_n.get(str(k))
+            if r is None:
+                need(False, f"full list: question {k} ({u}) is missing")
+                continue
+            cands = g7[u]["tool_log"]["candidates"]
+            gold = test[u]["gold"]["concepts"][0]
+            rank = str(cands.index(gold) + 1) if gold in cands else "–"
+            want = [str(k), str(test[u]["input"]["entity"]), None, gold, rank] + \
+                   [scorers.parse_concept(ans[m][u]) or "(no answer)" for m in ("qwen2.5-3b", "qwen2.5-7b")]
+            got = [c.strip() for c in r]
+            for j, w in enumerate(want):
+                if w is not None:
+                    need(got[j] == w, f"full list question {k}: column {j} is {got[j]!r}, raw files give {w!r}")
+            ok(f"full list row numbers {k}", " ".join([str(k), rank, str(test[u]["input"]["entity"])] + re.findall(r"\d[\d.,]*", got[2])))
+        need(len(by_n) == len(uids), f"full list has {len(by_n)} rows, expected {len(uids)}")
+        for c in range(1, 7):
+            ok(f"citation {c}", f"[{c}]")
 
     for label, val in expected.items():
         if "row numbers" not in label and "query numbers" not in label:

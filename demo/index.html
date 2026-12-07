@@ -42,6 +42,8 @@ td.r,td:first-child{white-space:nowrap}
 .kv code{font-size:12.5px;word-break:break-all}
 .prompt{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;background:#151e1a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px}
 .prompt .q{color:var(--accent)}
+.items{font-size:12px}.items td{vertical-align:top}.items td.q{min-width:280px;max-width:420px;overflow-wrap:anywhere}.items td code{overflow-wrap:anywhere;word-break:break-all}.items td:nth-child(n+4){min-width:160px}.items td:nth-child(5){min-width:0}
+#itemfilter{background:#151e1a;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .lede a,.refs a,.note a,.card p a{color:var(--accent)}
 .card p{margin:0 0 8px}
 .refs{color:var(--muted);font-size:13px;margin:6px 0 0;padding-left:0;list-style:none}
@@ -94,7 +96,16 @@ td.r,td:first-child{white-space:nowrap}
       <a href="https://arxiv.org/abs/2505.20650">arXiv:2505.20650</a>.
       Data and code: <a href="https://github.com/The-FinAI/FinTagging">github.com/The-FinAI/FinTagging</a> (data CC-BY-4.0).</li>
     <li>[2] S. Han et al. XBRL Agent: Leveraging Large Language Models for Financial Report Analysis. ICAIF.
+      Proc. 5th ACM International Conference on AI in Finance (ICAIF 2024), pp. 856&ndash;864.
+      <a href="https://doi.org/10.1145/3677052.3698614">doi:10.1145/3677052.3698614</a>.
       Data and code: <a href="https://github.com/KirkHan0920/XBRL-Agent">github.com/KirkHan0920/XBRL-Agent</a> (MIT).</li>
+    <li>[3] Qwen Team. Qwen2.5 Technical Report. <a href="https://arxiv.org/abs/2412.15115">arXiv:2412.15115</a>.</li>
+    <li>[4] S. Robertson and H. Zaragoza. The Probabilistic Relevance Framework: BM25 and Beyond.
+      Foundations and Trends in Information Retrieval 3(4):333&ndash;389, 2009.
+      <a href="https://doi.org/10.1561/1500000019">doi:10.1561/1500000019</a>.</li>
+    <li>[5] B. Efron and R. J. Tibshirani. An Introduction to the Bootstrap. Chapman &amp; Hall, 1994.</li>
+    <li>[6] P. Belcak et al. Small Language Models are the Future of Agentic AI.
+      <a href="https://arxiv.org/abs/2506.02153">arXiv:2506.02153</a>.</li>
   </ol>
   <p class="dim" style="margin-top:18px">
   Code, saved model answers and the commands to re-check every number:
@@ -118,7 +129,7 @@ function show(id) {
 }
 
 document.getElementById('lede').innerHTML =
-  `What can small open-weight models do on XBRL tasks when they run on an ordinary laptop, and at what cost? ` +
+  `What can small open-weight models <a href="#refs">[6]</a> do on XBRL tasks when they run on an ordinary laptop, and at what cost? ` +
   `<b>Tagging:</b> link a number from an SEC filing to the right US-GAAP concept. Test set: ${T.scored} questions from the ` +
   `public concept-linking (FinCL) subset of <a href="https://github.com/The-FinAI/FinTagging">FinTagging</a> <a href="#refs">[1]</a> ` +
   `(${T.released} released; ${T.released - T.after_dedup} exact duplicates merged and ${T.after_dedup - T.scored} items with conflicting answers removed). ` +
@@ -148,7 +159,7 @@ if (TM) {
     `With Search, the correct concept is among the ${T.candidates} candidates for ${tmSearch[0].covered_items} of ${tmCount} questions, so no model can ` +
     `score above ${pct(100 * tmSearch[0].covered_items / tmCount)} with this search. Qwen2.5-7B minus Qwen2.5-3B with Search: ` +
     `${TM.paired.tools_noorac.diff.toFixed(1)} points (95% interval ${TM.paired.tools_noorac.ci95[0].toFixed(1)} to ${TM.paired.tools_noorac.ci95[1].toFixed(1)}). ` +
-    `Ollama ${esc(TM.rows[0].ollama)}, 4-bit models, greedy decoding. ` +
+    `Qwen2.5 models <a href="#refs">[3]</a>, Ollama ${esc(TM.rows[0].ollama)}, 4-bit, greedy decoding. 95% intervals by bootstrap <a href="#refs">[5]</a> over the questions. ` +
     `<b>Why a number can differ from the larger table below:</b> that table comes from earlier runs of the same model files on an older ` +
     `Ollama (0.40.16; the No tools runs did not record it). Between the two versions the chosen concept stays the same for ` +
     `${Math.min(...TM.rows.map(r => r.same_concept_as_earlier))}–${Math.max(...TM.rows.map(r => r.same_concept_as_earlier))} of ${tmCount} questions per run, ` +
@@ -164,7 +175,7 @@ if (TM) {
       The model's whole reply is its answer, and it is correct only if it names exactly the right concept.</p>
       <p><b>Where the ${fmt(T.taxonomy_concepts)} concepts are.</b> The full US-GAAP 2024 concept list is a file released with FinTagging,
       <a href="https://github.com/The-FinAI/FinTagging/tree/main/taxonomy">taxonomy/us_gaap_2024_BM25.jsonl</a>. It is never put in the prompt.
-      In the Search setting a keyword search (BM25) runs over this file on our laptop, using only the question text, and the top ${T.candidates}
+      In the Search setting a keyword search (BM25 <a href="#refs">[4]</a>) runs over this file on our laptop, using only the question text, and the top ${T.candidates}
       concepts go into the prompt. FinTagging's own setup instead retrieves candidates with a paid embedding model.</p>
     </div>` + ex.map((x, k) => `
     <div class="card ex" style="margin-top:14px"><div class="top"><b>Example ${k + 1} <span class="dim">&middot; Search setting, prompt shortened to ${x.candidates_shown.length} of ${x.candidates_total} candidates</span></b></div>
@@ -175,6 +186,30 @@ if (TM) {
         `<span class="tag ${a.verdict}">${a.verdict === 'pass' ? 'PASS' : 'FAIL'}</span>` +
         `${a.in_candidates ? '' : ' <span class="dim">(not one of the candidates)</span>'}</span>`).join('') +
       `<span>Why</span><span>${esc(x.why)}</span></div></div>`).join('');
+
+  // every question, not only the two examples above
+  const IT = TM.items || [];
+  const cell = r => `<code style="color:${r.ok ? 'var(--accent)' : 'var(--red)'}">${esc(r.pred || '(no answer)')}</code>`;
+  const itemRow = it => `<tr><td>${it.n}</td><td>${esc(it.value)}</td><td class="q">${esc(it.row)}</td><td><code>${esc(it.gold)}</code></td>` +
+    `<td class="r">${it.gold_rank || '&ndash;'}</td>` +
+    TM.rows.filter(r => r.condition === 'tools_noorac').map(r => `<td>${cell(it[r.model_key + '__tools_noorac'])}</td>`).join('') + `</tr>`;
+  const allBox = document.createElement('div');
+  allBox.innerHTML = `
+    <h2>All ${IT.length} questions</h2>
+    <div class="card"><p class="dim">The two examples above are picked to illustrate; here is every question with its correct concept and the answers of both
+      models in the Search setting (green = correct). <b>Rank</b> is the correct concept's position among the ${T.candidates} search candidates
+      (&ndash; = not among them). The answers in the No tools setting are in the downloadable file
+      <a href="two_model_items.csv">two_model_items.csv</a>.</p>
+      <details><summary>Show all ${IT.length} questions</summary>
+      <input id="itemfilter" placeholder="Filter by any word, e.g. Revenue" style="margin:10px 0;width:100%">
+      <div style="overflow-x:auto"><table class="items"><thead><tr><th>#</th><th>Number</th><th>Text from the filing</th><th>Correct concept</th><th class="r">Rank</th>` +
+      TM.rows.filter(r => r.condition === 'tools_noorac').map(r => `<th>${r.model}</th>`).join('') +
+      `</tr></thead><tbody id="itembody">${IT.map(itemRow).join('')}</tbody></table></div></details></div>`;
+  document.getElementById('two').appendChild(allBox);
+  document.getElementById('itemfilter').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase();
+    document.getElementById('itembody').innerHTML = IT.filter(it => JSON.stringify(it).toLowerCase().includes(q)).map(itemRow).join('');
+  });
 }
 
 // ---- accuracy matrix: models x conditions, sorted by the best score without the oracle hint

@@ -36,7 +36,11 @@
 \section{What this note answers}
 You asked for one small end-to-end comparison on XBRL tagging: two models, the same examples, and a short table
 with accuracy, latency and peak memory. Section~4 is that table. Sections~2--3 say exactly what was tested and what
-the models were given, so the table can be read on its own. Section~7 lists options for what to add next.
+the models were given, so the table can be read on its own. Section~7 lists options for what to add next. The comparison follows the group's earlier financial
+evaluations (FinBen~[10], the Open FinLLM Leaderboard~[4], the evaluation suite~[5]) and the XBRL tasks of the
+COLING 2025 Regulations Challenge~[11], with small open-weight models~[9] run on one laptop.
+Every question with both models' answers is in \href{https://quantum-coded.github.io/xbrl-leaderboard/two_model_items.csv}{two\_model\_items.csv}
+(484 rows, too long to print here) and in a searchable list on the page.
 The live page is \url{https://quantum-coded.github.io/xbrl-leaderboard/} and the code and every saved answer are at
 \url{https://github.com/Quantum-Coded/xbrl-leaderboard}.
 
@@ -61,7 +65,7 @@ this note.
 \section{What the model sees}
 \textbf{Where the 17,388 concepts are.} The full list of US-GAAP 2024 concepts is a file released with FinTagging
 (\texttt{taxonomy/us\_gaap\_2024\_BM25.jsonl} in \href{https://github.com/The-FinAI/FinTagging}{their repository}).
-It is \emph{never} put in the prompt. In the \emph{Search} setting a keyword search (BM25) runs over this file on our
+It is \emph{never} put in the prompt. In the \emph{Search} setting a keyword search (BM25~[7]) runs over this file on our
 laptop and puts only the \textbf{top 100} concepts into the prompt. In the \emph{No tools} setting the model gets no
 candidates and must recall the concept name from memory.
 
@@ -97,13 +101,13 @@ tokens in all). The two examples below are real questions from the test set with
 \vspace{-4pt}
 {\small\textbf{How to read the columns.}
 \emph{Accuracy}: share of the \NItems{} questions answered with exactly the right concept; the range is a 95\%
-bootstrap interval (resampling the questions 2,000 times).
+bootstrap interval~[8] (resampling the questions 2,000 times).
 \emph{Median s}: the typical time to answer one question --- half of the questions took less, half took more ---
 from sending the prompt to receiving the full answer, measured on all \NItems{} questions with the laptop on its
 charger, after one unrecorded warm-up question that loads the model.
 \emph{Model MiB}: GPU memory taken by the loaded model, as Ollama reports it.
 \emph{GPU peak MiB}$^*$: the most GPU memory in use at any moment of the run, minus what the GPU used before the
-model was loaded (read every 0.2\,s with \texttt{nvidia-smi}). Machine: laptop with an NVIDIA RTX 4050 (6\,GB), Ollama \OllamaVersion{}, 4-bit models
+model was loaded (read every 0.2\,s with \texttt{nvidia-smi}). Machine: laptop with an NVIDIA RTX 4050 (6\,GB), Ollama \OllamaVersion{}, 4-bit Qwen2.5 models~[6]
 (Q4\_K\_M), greedy decoding, seed 0. Accuracy, time and memory come from the same run.}
 
 \textbf{What the table shows.}
@@ -144,7 +148,7 @@ for the calculation task. No new dataset, no training.
 \item \textbf{Rerun:} \texttt{bash scripts/run\_two\_model.sh} (both models, both settings, all \NItems{} questions;
 every answer is saved), then \texttt{python scripts/two\_model\_table.py} (rescoring, intervals, this table).
 \item \textbf{Where we need help:} (a) which repository the Open FinLLM Leaderboard change should target;
-(b) whether the group's evaluation suite already has a FinCL task we should run instead of our own harness;
+(b) whether the group's evaluation suite~[5] already has a FinCL task we should run instead of our own harness;
 (c) compute or API access if larger models or FinAuditing are wanted.
 \end{itemize}
 
@@ -169,10 +173,17 @@ models, and the same models on a second laptop (Apple M4).
 {\footnotesize\textbf{References.}
 [1] Y.~Wang et al. FinTagging: Benchmarking LLMs for extracting and structuring financial information.
 arXiv:2505.20650, 2025. \url{https://github.com/The-FinAI/FinTagging}\\
-{[2]} S.~Han et al. XBRL Agent: Leveraging large language models for financial report analysis. ICAIF, 2024.
-\url{https://github.com/KirkHan0920/XBRL-Agent}\\
+{[2]} S.~Han et al. XBRL Agent: Leveraging large language models for financial report analysis. ICAIF 2024, pp.~856--864.
+doi:10.1145/3677052.3698614. \url{https://github.com/KirkHan0920/XBRL-Agent}\\
 {[3]} Y.~Wang et al. FinAuditing: A financial taxonomy-structured multi-document benchmark for evaluating LLMs.
 arXiv:2510.08886, 2025.\\
 {[4]} S.~C.~Lin et al. Open FinLLM Leaderboard: Towards financial AI readiness. arXiv:2501.10963, 2025.\\
-{[5]} S.~Lin et al. Evaluation and benchmarking suite for financial LLMs and agents. arXiv:2602.19073, 2026.\par}
+{[5]} S.~Lin et al. Evaluation and benchmarking suite for financial LLMs and agents. arXiv:2602.19073, 2026.\\
+{[6]} Qwen Team. Qwen2.5 technical report. arXiv:2412.15115, 2024.\\
+{[7]} S.~Robertson and H.~Zaragoza. The probabilistic relevance framework: BM25 and beyond. Foundations and Trends in
+Information Retrieval 3(4):333--389, 2009. doi:10.1561/1500000019\\
+{[8]} B.~Efron and R.~J.~Tibshirani. An Introduction to the Bootstrap. Chapman \& Hall, 1994.\\
+{[9]} P.~Belcak et al. Small language models are the future of agentic AI. arXiv:2506.02153, 2025.\\
+{[10]} Q.~Xie et al. FinBen: A holistic financial benchmark for large language models. arXiv:2402.12659, 2024.\\
+{[11]} K.~Wang et al. A report on Financial Regulations Challenge at COLING 2025. arXiv:2412.11159, 2024.\par}
 \end{document}
