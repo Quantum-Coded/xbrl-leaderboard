@@ -1,0 +1,321 @@
+=== qwen2.5:3b closed 14:50:24
+  paused 60 s, GPU 68 -> 52 C
+  paused 60 s, GPU 67 -> 52 C
+  paused 60 s, GPU 66 -> 51 C
+  paused 60 s, GPU 65 -> 50 C
+  paused 60 s, GPU 66 -> 50 C
+  paused 60 s, GPU 65 -> 50 C
+  paused 60 s, GPU 60 -> 49 C
+  paused 60 s, GPU 64 -> 50 C
+  paused 60 s, GPU 63 -> 49 C
+  paused 60 s, GPU 64 -> 50 C
+  paused 60 s, GPU 65 -> 51 C
+  paused 60 s, GPU 63 -> 49 C
+  paused 60 s, GPU 59 -> 48 C
+  paused 60 s, GPU 63 -> 47 C
+  paused 60 s, GPU 62 -> 46 C
+  paused 60 s, GPU 57 -> 46 C
+  paused 60 s, GPU 59 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 59 -> 45 C
+  paused 60 s, GPU 60 -> 46 C
+  paused 60 s, GPU 60 -> 46 C
+  paused 60 s, GPU 59 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 60 -> 45 C
+  paused 60 s, GPU 60 -> 45 C
+  paused 60 s, GPU 59 -> 45 C
+  paused 60 s, GPU 60 -> 44 C
+  paused 60 s, GPU 55 -> 44 C
+  paused 60 s, GPU 58 -> 44 C
+  paused 60 s, GPU 57 -> 44 C
+  paused 60 s, GPU 55 -> 44 C
+  paused 60 s, GPU 59 -> 44 C
+  paused 60 s, GPU 59 -> 44 C
+  paused 60 s, GPU 59 -> 44 C
+  paused 60 s, GPU 54 -> 44 C
+  paused 60 s, GPU 57 -> 44 C
+  paused 60 s, GPU 59 -> 44 C
+  paused 60 s, GPU 57 -> 44 C
+  paused 60 s, GPU 59 -> 43 C
+  paused 60 s, GPU 55 -> 43 C
+  paused 60 s, GPU 58 -> 43 C
+  paused 60 s, GPU 58 -> 43 C
+  paused 60 s, GPU 58 -> 43 C
+  paused 60 s, GPU 58 -> 43 C
+  paused 60 s, GPU 58 -> 43 C
+  paused 60 s, GPU 57 -> 43 C
+  paused 60 s, GPU 58 -> 43 C
+  paused 60 s, GPU 57 -> 43 C
+{
+ "accuracy_on_profiled_items": 0.0103,
+ "latency_median_s": 0.2688,
+ "latency_p90_s": 0.4219,
+ "latency_mean_s": 0.3084,
+ "gen_tokens_per_s_median": 86.2,
+ "prompt_tokens_median": 143.0,
+ "memory_baseline_mib": {
+  "ollama_size_mib": 0,
+  "ollama_size_vram_mib": 0,
+  "gpu_used_mib": 10,
+  "gpu_temp_c": 48
+ },
+ "memory_peak_after_load_mib": {
+  "ollama_size_mib": 2063,
+  "ollama_size_vram_mib": 2063,
+  "gpu_used_mib": 2168,
+  "ollama_rss_mib": 0,
+  "gpu_temp_c": 55
+ },
+ "memory_peak_mib": {
+  "ollama_size_mib": 2063,
+  "ollama_size_vram_mib": 2063,
+  "gpu_used_mib": 2174,
+  "ollama_rss_mib": 0,
+  "gpu_temp_c": 68
+ },
+ "gpu_peak_minus_baseline_mib": 2164,
+ "memory_samples": 10557
+}
+wrote results\profile\rtx-4050-laptop-gpu\qwen2.5-3b__closed__n484.json
+=== qwen2.5:3b tools_noorac 15:42:19
+  paused 60 s, GPU 66 -> 45 C
+  paused 60 s, GPU 65 -> 46 C
+  paused 60 s, GPU 66 -> 46 C
+  paused 60 s, GPU 65 -> 46 C
+  paused 60 s, GPU 65 -> 46 C
+  paused 60 s, GPU 66 -> 47 C
+  paused 60 s, GPU 67 -> 47 C
+  paused 60 s, GPU 60 -> 48 C
+  paused 60 s, GPU 65 -> 48 C
+  paused 60 s, GPU 64 -> 47 C
+  paused 60 s, GPU 66 -> 47 C
+  paused 60 s, GPU 63 -> 47 C
+  paused 60 s, GPU 65 -> 46 C
+  paused 60 s, GPU 63 -> 47 C
+  paused 60 s, GPU 65 -> 46 C
+  paused 60 s, GPU 65 -> 46 C
+  paused 60 s, GPU 63 -> 47 C
+  paused 60 s, GPU 63 -> 47 C
+  paused 60 s, GPU 65 -> 47 C
+  paused 60 s, GPU 66 -> 47 C
+  paused 60 s, GPU 63 -> 47 C
+  paused 60 s, GPU 64 -> 47 C
+  paused 60 s, GPU 64 -> 47 C
+  paused 60 s, GPU 65 -> 47 C
+  paused 60 s, GPU 67 -> 47 C
+  paused 60 s, GPU 66 -> 48 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 64 -> 48 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 65 -> 47 C
+  paused 60 s, GPU 64 -> 47 C
+  paused 60 s, GPU 64 -> 47 C
+  paused 60 s, GPU 67 -> 47 C
+  paused 60 s, GPU 66 -> 47 C
+  paused 60 s, GPU 67 -> 47 C
+  paused 60 s, GPU 65 -> 47 C
+  paused 60 s, GPU 67 -> 47 C
+  paused 60 s, GPU 67 -> 47 C
+  paused 60 s, GPU 67 -> 47 C
+  paused 60 s, GPU 63 -> 47 C
+  paused 60 s, GPU 65 -> 48 C
+  paused 60 s, GPU 65 -> 47 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 64 -> 48 C
+  paused 60 s, GPU 67 -> 48 C
+{
+ "accuracy_on_profiled_items": 0.0992,
+ "latency_median_s": 0.7702,
+ "latency_p90_s": 1.016,
+ "latency_mean_s": 0.8058,
+ "gen_tokens_per_s_median": 81.2,
+ "prompt_tokens_median": 2083.0,
+ "memory_baseline_mib": {
+  "ollama_size_mib": 0,
+  "ollama_size_vram_mib": 0,
+  "gpu_used_mib": 10,
+  "gpu_temp_c": 46
+ },
+ "memory_peak_after_load_mib": {
+  "ollama_size_mib": 2063,
+  "ollama_size_vram_mib": 2063,
+  "gpu_used_mib": 2172,
+  "ollama_rss_mib": 0,
+  "gpu_temp_c": 57
+ },
+ "memory_peak_mib": {
+  "ollama_size_mib": 2063,
+  "ollama_size_vram_mib": 2063,
+  "gpu_used_mib": 2174,
+  "ollama_rss_mib": 0,
+  "gpu_temp_c": 70
+ },
+ "gpu_peak_minus_baseline_mib": 2164,
+ "memory_samples": 11381
+}
+wrote results\profile\rtx-4050-laptop-gpu\qwen2.5-3b__tools_noorac__n484.json
+=== qwen2.5:7b closed 16:37:28
+  paused 60 s, GPU 68 -> 47 C
+  paused 60 s, GPU 63 -> 45 C
+  paused 60 s, GPU 63 -> 45 C
+  paused 60 s, GPU 62 -> 44 C
+  paused 60 s, GPU 59 -> 44 C
+  paused 60 s, GPU 62 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 62 -> 45 C
+  paused 60 s, GPU 62 -> 45 C
+  paused 60 s, GPU 62 -> 45 C
+  paused 60 s, GPU 56 -> 45 C
+  paused 60 s, GPU 61 -> 44 C
+  paused 60 s, GPU 58 -> 44 C
+  paused 60 s, GPU 61 -> 44 C
+  paused 60 s, GPU 61 -> 44 C
+  paused 60 s, GPU 61 -> 44 C
+  paused 60 s, GPU 60 -> 45 C
+  paused 60 s, GPU 62 -> 45 C
+  paused 60 s, GPU 60 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 62 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 62 -> 45 C
+  paused 60 s, GPU 62 -> 45 C
+  paused 60 s, GPU 60 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 61 -> 45 C
+  paused 60 s, GPU 62 -> 44 C
+  paused 60 s, GPU 62 -> 45 C
+  paused 60 s, GPU 61 -> 44 C
+  paused 60 s, GPU 61 -> 44 C
+  paused 60 s, GPU 59 -> 44 C
+  paused 60 s, GPU 56 -> 44 C
+  paused 60 s, GPU 62 -> 44 C
+  paused 60 s, GPU 61 -> 44 C
+  paused 60 s, GPU 57 -> 44 C
+  paused 60 s, GPU 61 -> 44 C
+  paused 60 s, GPU 60 -> 44 C
+  paused 60 s, GPU 61 -> 44 C
+  paused 60 s, GPU 60 -> 44 C
+  paused 60 s, GPU 60 -> 44 C
+{
+ "accuracy_on_profiled_items": 0.0124,
+ "latency_median_s": 0.4469,
+ "latency_p90_s": 0.7246,
+ "latency_mean_s": 0.4992,
+ "gen_tokens_per_s_median": 42.5,
+ "prompt_tokens_median": 143.0,
+ "memory_baseline_mib": {
+  "ollama_size_mib": 0,
+  "ollama_size_vram_mib": 0,
+  "gpu_used_mib": 10,
+  "gpu_temp_c": 51
+ },
+ "memory_peak_after_load_mib": {
+  "ollama_size_mib": 4535,
+  "ollama_size_vram_mib": 4535,
+  "gpu_used_mib": 4640,
+  "ollama_rss_mib": 0,
+  "gpu_temp_c": 58
+ },
+ "memory_peak_mib": {
+  "ollama_size_mib": 4535,
+  "ollama_size_vram_mib": 4535,
+  "gpu_used_mib": 4650,
+  "ollama_rss_mib": 0,
+  "gpu_temp_c": 68
+ },
+ "gpu_peak_minus_baseline_mib": 4640,
+ "memory_samples": 10859
+}
+wrote results\profile\rtx-4050-laptop-gpu\qwen2.5-7b__closed__n484.json
+=== qwen2.5:7b tools_noorac 17:29:53
+  paused 60 s, GPU 68 -> 47 C
+  paused 60 s, GPU 67 -> 47 C
+  paused 60 s, GPU 68 -> 48 C
+  paused 60 s, GPU 69 -> 48 C
+  paused 60 s, GPU 68 -> 48 C
+  paused 60 s, GPU 68 -> 48 C
+  paused 60 s, GPU 67 -> 49 C
+  paused 60 s, GPU 66 -> 48 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 67 -> 47 C
+  paused 60 s, GPU 69 -> 47 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 66 -> 48 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 66 -> 50 C
+  paused 60 s, GPU 70 -> 49 C
+  paused 60 s, GPU 68 -> 49 C
+  paused 60 s, GPU 70 -> 49 C
+  paused 60 s, GPU 70 -> 49 C
+  paused 60 s, GPU 69 -> 49 C
+  paused 60 s, GPU 70 -> 49 C
+  paused 60 s, GPU 68 -> 50 C
+  paused 60 s, GPU 69 -> 50 C
+  paused 60 s, GPU 69 -> 49 C
+  paused 60 s, GPU 69 -> 49 C
+  paused 60 s, GPU 68 -> 49 C
+  paused 60 s, GPU 69 -> 50 C
+  paused 60 s, GPU 72 -> 49 C
+  paused 60 s, GPU 69 -> 49 C
+  paused 60 s, GPU 68 -> 49 C
+  paused 60 s, GPU 69 -> 49 C
+  paused 60 s, GPU 72 -> 49 C
+  paused 60 s, GPU 69 -> 49 C
+  paused 60 s, GPU 68 -> 49 C
+  paused 60 s, GPU 68 -> 49 C
+  paused 60 s, GPU 69 -> 49 C
+  paused 60 s, GPU 70 -> 49 C
+  paused 60 s, GPU 65 -> 49 C
+  paused 60 s, GPU 69 -> 49 C
+  paused 60 s, GPU 69 -> 49 C
+  paused 60 s, GPU 68 -> 48 C
+  paused 60 s, GPU 71 -> 48 C
+  paused 60 s, GPU 68 -> 48 C
+  paused 60 s, GPU 67 -> 48 C
+  paused 60 s, GPU 68 -> 47 C
+  paused 60 s, GPU 68 -> 47 C
+{
+ "accuracy_on_profiled_items": 0.126,
+ "latency_median_s": 1.4842,
+ "latency_p90_s": 1.8028,
+ "latency_mean_s": 1.5301,
+ "gen_tokens_per_s_median": 40.5,
+ "prompt_tokens_median": 2083.0,
+ "memory_baseline_mib": {
+  "ollama_size_mib": 0,
+  "ollama_size_vram_mib": 0,
+  "gpu_used_mib": 10,
+  "gpu_temp_c": 47
+ },
+ "memory_peak_after_load_mib": {
+  "ollama_size_mib": 4535,
+  "ollama_size_vram_mib": 4535,
+  "gpu_used_mib": 4648,
+  "ollama_rss_mib": 0,
+  "gpu_temp_c": 63
+ },
+ "memory_peak_mib": {
+  "ollama_size_mib": 4535,
+  "ollama_size_vram_mib": 4535,
+  "gpu_used_mib": 4650,
+  "ollama_rss_mib": 0,
+  "gpu_temp_c": 74
+ },
+ "gpu_peak_minus_baseline_mib": 4640,
+ "memory_samples": 12557
+}
+wrote results\profile\rtx-4050-laptop-gpu\qwen2.5-7b__tools_noorac__n484.json
+=== done 18:31:23

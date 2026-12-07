@@ -40,6 +40,12 @@ td.r,td:first-child{white-space:nowrap}
 .kv{display:grid;grid-template-columns:105px 1fr;gap:5px 10px;font-size:13px}
 .kv span:nth-child(odd){color:var(--muted)}
 .kv code{font-size:12.5px;word-break:break-all}
+.prompt{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;background:#151e1a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px}
+.prompt .q{color:var(--accent)}
+.lede a,.refs a,.note a,.card p a{color:var(--accent)}
+.card p{margin:0 0 8px}
+.refs{color:var(--muted);font-size:13px;margin:6px 0 0;padding-left:0;list-style:none}
+.refs li{margin:3px 0}
 .stat{padding:16px}
 .stat .n{font-size:28px;font-weight:800}
 .stat p{margin:4px 0 0;color:var(--muted);font-size:13px}
@@ -56,7 +62,9 @@ td.r,td:first-child{white-space:nowrap}
   </div>
 
   <section class="panel" id="p-tag">
-    <h2>Accuracy: which US-GAAP concept is this number?</h2>
+    <div id="two"></div>
+
+    <h2>Accuracy: which US-GAAP concept is this number? All models and settings</h2>
     <div class="card"><table><thead id="acc-head"></thead><tbody id="acc-rows"></tbody></table>
       <div class="note" id="acc-note"></div></div>
 
@@ -71,8 +79,6 @@ td.r,td:first-child{white-space:nowrap}
     <div class="card"><table><thead id="why-head"></thead><tbody id="why-rows"></tbody></table>
       <div class="note" id="why-note"></div></div>
 
-    <h2>Example answers</h2>
-    <div class="two" id="ex"></div>
   </section>
 
   <section class="panel" id="p-calc" hidden>
@@ -82,8 +88,15 @@ td.r,td:first-child{white-space:nowrap}
     <div id="calc-cost"></div>
   </section>
 
-  <p class="dim" style="margin-top:28px">Data: <a style="color:var(--accent)" href="https://github.com/The-FinAI/FinTagging">FinTagging</a>
-  (CC-BY-4.0) and <a style="color:var(--accent)" href="https://github.com/KirkHan0920/XBRL-Agent">XBRL-Agent</a> (MIT).
+  <h2 id="refs">References</h2>
+  <ol class="refs">
+    <li>[1] Y. Wang et al. FinTagging: Benchmarking LLMs for Extracting and Structuring Financial Information.
+      <a href="https://arxiv.org/abs/2505.20650">arXiv:2505.20650</a>.
+      Data and code: <a href="https://github.com/The-FinAI/FinTagging">github.com/The-FinAI/FinTagging</a> (data CC-BY-4.0).</li>
+    <li>[2] S. Han et al. XBRL Agent: Leveraging Large Language Models for Financial Report Analysis. ICAIF.
+      Data and code: <a href="https://github.com/KirkHan0920/XBRL-Agent">github.com/KirkHan0920/XBRL-Agent</a> (MIT).</li>
+  </ol>
+  <p class="dim" style="margin-top:18px">
   Code, saved model answers and the commands to re-check every number:
   <a style="color:var(--accent)" href="https://github.com/Quantum-Coded/xbrl-leaderboard">github.com/Quantum-Coded/xbrl-leaderboard</a>.</p>
 </div>
@@ -104,10 +117,65 @@ function show(id) {
   try { localStorage.setItem('xbrl-tab', id); } catch (e) {}
 }
 
-document.getElementById('lede').textContent =
+document.getElementById('lede').innerHTML =
   `What can small open-weight models do on XBRL tasks when they run on an ordinary laptop, and at what cost? ` +
-  `Tagging: link a number from an SEC filing to the right US-GAAP concept (one of ${fmt(T.taxonomy_concepts)}), ` +
-  `${T.scored} items from FinTagging. Calculation: ${fmt(C.items)} formula questions from XBRL-Agent.`;
+  `<b>Tagging:</b> link a number from an SEC filing to the right US-GAAP concept. Test set: ${T.scored} questions from the ` +
+  `public concept-linking (FinCL) subset of <a href="https://github.com/The-FinAI/FinTagging">FinTagging</a> <a href="#refs">[1]</a> ` +
+  `(${T.released} released; ${T.released - T.after_dedup} exact duplicates merged and ${T.after_dedup - T.scored} items with conflicting answers removed). ` +
+  `<b>Calculation:</b> ${fmt(C.items)} financial formula questions from <a href="https://github.com/KirkHan0920/XBRL-Agent">XBRL-Agent</a> <a href="#refs">[2]</a>.`;
+
+// ---- two models, same questions, one run each (accuracy, time and memory together), then the prompt
+const TM = D.two_model;
+if (TM) {
+  const tmCount = TM.rows[0].n, tmSearch = TM.rows.filter(r => r.condition === 'tools_noorac');
+  const ex = TM.examples;
+  const promptBox = x => `<div class="prompt">${esc(TM.instruction)}\n\nInput Query: <code class="q">${esc(x.query)}</code>\n` +
+    `Candidate Tags: [${x.candidates_shown.map(c => '"' + esc(c) + '"').join(', ')}, ... ${x.candidates_total} in all]\n` +
+    `Choose one tag from the candidates.\nAnswer:</div>`;
+  document.getElementById('two').innerHTML = `
+    <h2>Two models on the same ${tmCount} questions</h2>
+    <div class="card"><table><thead><tr><th>Model</th><th>Setting</th><th class="r">Accuracy</th><th class="r">95% interval</th>
+      <th class="r">Time per question</th><th class="r">Model in GPU memory</th><th class="r">GPU peak</th></tr></thead><tbody>` +
+    TM.rows.map(r => `<tr><td><b>${r.model}</b></td><td>${r.setting}</td>` +
+      `<td class="r"><span class="acc">${pct(r.accuracy)}</span><span class="sub">${r.correct} / ${r.n}</span></td>` +
+      `<td class="r">${r.ci95[0].toFixed(1)}–${r.ci95[1].toFixed(1)}%</td><td class="r">${r.latency_median_s.toFixed(2)} s</td>` +
+      `<td class="r">${fmt(r.model_loaded_mib)} MiB</td><td class="r">${fmt(r.gpu_peak_mib)} MiB</td></tr>`).join('') +
+    `</tbody></table><div class="note">One run per row on the Windows laptop: accuracy, time and memory come from the same run, and both ` +
+    `models answer the same ${tmCount} questions. <b>Time per question</b> is the median: half of the questions took less, half took more, ` +
+    `measured from sending the prompt to receiving the whole answer, with the laptop on its charger, after one warm-up question that loads the model ` +
+    `(the run paused every ${TM.rows[0].pause_every} questions to let the GPU cool; pauses are not counted). <b>Model in GPU memory</b>: the loaded ` +
+    `model as Ollama reports it. <b>GPU peak</b>: the most GPU memory in use during the run, above what the GPU used before loading. ` +
+    `With Search, the correct concept is among the ${T.candidates} candidates for ${tmSearch[0].covered_items} of ${tmCount} questions, so no model can ` +
+    `score above ${pct(100 * tmSearch[0].covered_items / tmCount)} with this search. Qwen2.5-7B minus Qwen2.5-3B with Search: ` +
+    `${TM.paired.tools_noorac.diff.toFixed(1)} points (95% interval ${TM.paired.tools_noorac.ci95[0].toFixed(1)} to ${TM.paired.tools_noorac.ci95[1].toFixed(1)}). ` +
+    `Ollama ${esc(TM.rows[0].ollama)}, 4-bit models, greedy decoding. ` +
+    `<b>Why a number can differ from the larger table below:</b> that table comes from earlier runs of the same model files on an older ` +
+    `Ollama (0.40.16; the No tools runs did not record it). Between the two versions the chosen concept stays the same for ` +
+    `${Math.min(...TM.rows.map(r => r.same_concept_as_earlier))}–${Math.max(...TM.rows.map(r => r.same_concept_as_earlier))} of ${tmCount} questions per run, ` +
+    (TM.rows.every(r => r.correct === r.earlier_correct) ? 'and every score is unchanged.' :
+     'and the scores are unchanged except ' + TM.rows.filter(r => r.correct !== r.earlier_correct)
+       .map(r => `${r.model} with ${r.setting} (${r.correct} here, ${r.earlier_correct} below)`).join(', ') + '.') +
+    `</div></div>
+
+    <h2>What the model is given</h2>
+    <div class="card ex">
+      <p><b>The prompt.</b> Every model gets the same instruction and question. In the <b>No tools</b> setting that is all: the model must
+      recall the concept name. In the <b>Search</b> setting the prompt also lists ${T.candidates} candidate concepts and asks the model to choose one.
+      The model's whole reply is its answer, and it is correct only if it names exactly the right concept.</p>
+      <p><b>Where the ${fmt(T.taxonomy_concepts)} concepts are.</b> The full US-GAAP 2024 concept list is a file released with FinTagging,
+      <a href="https://github.com/The-FinAI/FinTagging/tree/main/taxonomy">taxonomy/us_gaap_2024_BM25.jsonl</a>. It is never put in the prompt.
+      In the Search setting a keyword search (BM25) runs over this file on our laptop, using only the question text, and the top ${T.candidates}
+      concepts go into the prompt. FinTagging's own setup instead retrieves candidates with a paid embedding model.</p>
+    </div>` + ex.map((x, k) => `
+    <div class="card ex" style="margin-top:14px"><div class="top"><b>Example ${k + 1} <span class="dim">&middot; Search setting, prompt shortened to ${x.candidates_shown.length} of ${x.candidates_total} candidates</span></b></div>
+      ${promptBox(x)}
+      <div class="kv"><span>Correct</span><code>${esc(x.gold)}</code>
+      <span>In candidates</span><span>${x.gold_rank ? 'yes, at position ' + x.gold_rank : 'no'}</span>` +
+      x.answers.map(a => `<span>${a.model}</span><span><code style="color:${a.verdict === 'pass' ? 'var(--accent)' : 'var(--red)'}">${esc(a.pred)}</code> ` +
+        `<span class="tag ${a.verdict}">${a.verdict === 'pass' ? 'PASS' : 'FAIL'}</span>` +
+        `${a.in_candidates ? '' : ' <span class="dim">(not one of the candidates)</span>'}</span>`).join('') +
+      `<span>Why</span><span>${esc(x.why)}</span></div></div>`).join('');
+}
 
 // ---- accuracy matrix: models x conditions, sorted by the best score without the oracle hint
 const conds = D.conditions, models = D.models;
@@ -125,8 +193,8 @@ document.getElementById('acc-rows').innerHTML = order.map(m => `<tr><td><b>${m.n
 }).join('') + `</tr>`).join('');
 document.getElementById('acc-note').textContent =
   `Score = exact match with the correct concept, on the Windows laptop. Sorted by each model's best score without the oracle hint. ` +
-  `No tools: the model answers from memory. Search: a keyword search over all ${fmt(T.taxonomy_concepts)} concepts gives the model ` +
-  `${T.candidates} candidates to choose from. Search + numeric: the search is limited to numeric concept types, a fixed list that does not ` +
+  `No tools: the model answers from memory. Search: a keyword search over the ${fmt(T.taxonomy_concepts)} concepts in FinTagging's concept file ` +
+  `puts the top ${T.candidates} into the prompt for the model to choose from (see "What the model is given"). Search + numeric: the search is limited to numeric concept types, a fixed list that does not ` +
   `look at the test items. Oracle diagnostic: the search is limited to the item's given type, which is the correct concept's type for ` +
   `every item. A real system would not have this, so that column shows a best case, not a deployable result. ` +
   `For reference, the FinTagging paper reports ${D.published.map(p => `${p.system.replace('-Instruct', '')} ${p.score.toFixed(1)}%`).join(' and ')} ` +
@@ -150,7 +218,8 @@ document.getElementById('cost').innerHTML = Object.entries(D.cost).map(([key, b]
     <div class="dim">${esc(M.hardware)}${win ? ', ' + esc(M.chip) : ''}, ${Math.round(M.ram_gb)} GB RAM, Ollama ${esc(M.ollama)}</div></div>
     <table><thead><tr><th>Model</th>${prof.map(c => `<th class="r">${label(c)}</th>`).join('')}
     <th class="r">Model in memory</th>${win ? '<th class="r">GPU peak</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>
-    <div class="note">Median seconds per item over the same ${b.rows[0].n} items, plugged in. Memory in MiB: the loaded model as reported by Ollama
+    <div class="note">Time per question: the median (half of the questions took less, half took more), from sending the prompt to receiving the whole answer,
+    over the same ${b.rows[0].n} questions for every model, with the laptop on its charger, after one warm-up question that loads the model. Memory in MiB: the loaded model as reported by Ollama
     (weights and context, all on the ${win ? 'GPU' : 'shared GPU memory'})${win ? ', and the peak GPU memory from nvidia-smi above the idle level' :
     '. Process memory is not shown because the Mac maps model files into memory, which makes it unreliable'}.</div></div>`;
 }).join('');
@@ -183,15 +252,6 @@ document.getElementById('why-note').textContent =
   `Two ways to fail. Retrieval: the search does not put the correct concept among the ${T.candidates} candidates, which happens for most items. ` +
   `Selection: the concept is there, but the model picks another one, which happens more often than not even for the best model.`;
 
-// ---- examples
-document.getElementById('ex').innerHTML = D.examples.map(x => `
-  <div class="card ex"><div class="top"><b>${x.verdict === 'pass' ? 'Correct' : 'Wrong'} <span class="dim">&middot; Qwen2.5-7B, search + oracle type</span></b>
-  <span class="tag ${x.verdict}">${x.verdict === 'pass' ? 'PASS' : 'FAIL'}</span></div>
-  <div class="row">${esc(x.row)}</div>
-  <div class="kv"><span>Number</span><span>${esc(x.value)}</span>
-  <span>Correct</span><code>${esc(x.gold)}</code>
-  <span>Model said</span><code style="color:${x.verdict === 'pass' ? 'var(--accent)' : 'var(--red)'}">${esc(x.pred)}</code></div></div>`).join('');
-
 // ---- calculation
 const cm = [...new Set(C.runs.map(r => r.model))];
 const cc = [...new Set(C.runs.map(r => r.condition))];
@@ -215,7 +275,8 @@ if (C.cost) {
     <th>Model</th><th class="r">No tools</th><th class="r">Formula lookup + calculator</th><th class="r">Model in memory</th><th class="r">GPU peak</th></tr></thead><tbody>` +
     cr.map(r => `<tr><td><b>${r.model}</b></td><td class="r">${r.latency_closed_s.toFixed(2)} s</td><td class="r">${r.latency_tools_s.toFixed(2)} s</td>` +
       `<td class="r">${fmt(r.model_loaded_mib)}</td><td class="r">${fmt(r.gpu_peak_mib)}</td></tr>`).join('') +
-    `</tbody></table><div class="note">Median seconds per question over the same ${cr[0].n} questions, plugged in. With tools the model writes one short expression instead of working the answer out, so it answers faster. Memory in MiB, as in the ` +
+    `</tbody></table><div class="note">Time per question: the median (half of the questions took less, half took more), from sending the prompt to receiving the whole answer,
+    over the same ${cr[0].n} questions for every model, with the laptop on its charger, after one warm-up question that loads the model. With tools the model writes one short expression instead of working the answer out, so it answers faster. Memory in MiB, as in the ` +
     `Tagging tab. For ${cr.filter(r => r.paused).map(r => r.model).join(', ')} the run paused every 10 questions to let the GPU cool; ` +
     `pauses fall between questions and are not counted in the time.</div></div>`;
 }

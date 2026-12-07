@@ -2033,6 +2033,177 @@ window.DEMO_DATA = {
    "why": "The gold concept was in the 100 candidates, but the model chose a different one."
   }
  ],
+ "two_model": {
+  "rows": [
+   {
+    "model_key": "qwen2.5-3b",
+    "model": "Qwen2.5-3B",
+    "condition": "closed",
+    "setting": "No tools",
+    "n": 484,
+    "correct": 5,
+    "accuracy": 1.0,
+    "ci95": [
+     0.2,
+     2.1
+    ],
+    "latency_median_s": 0.27,
+    "model_loaded_mib": 2063,
+    "gpu_peak_mib": 2164,
+    "ollama": "0.40.21",
+    "pause_every": 10,
+    "same_concept_as_earlier": 390,
+    "earlier_correct": 5
+   },
+   {
+    "model_key": "qwen2.5-3b",
+    "model": "Qwen2.5-3B",
+    "condition": "tools_noorac",
+    "setting": "Search",
+    "n": 484,
+    "correct": 48,
+    "accuracy": 9.9,
+    "ci95": [
+     7.4,
+     12.6
+    ],
+    "latency_median_s": 0.77,
+    "model_loaded_mib": 2063,
+    "gpu_peak_mib": 2164,
+    "ollama": "0.40.21",
+    "pause_every": 10,
+    "same_concept_as_earlier": 414,
+    "earlier_correct": 50,
+    "covered_items": 134,
+    "selected_covered_items": 47
+   },
+   {
+    "model_key": "qwen2.5-7b",
+    "model": "Qwen2.5-7B",
+    "condition": "closed",
+    "setting": "No tools",
+    "n": 484,
+    "correct": 6,
+    "accuracy": 1.2,
+    "ci95": [
+     0.4,
+     2.3
+    ],
+    "latency_median_s": 0.45,
+    "model_loaded_mib": 4535,
+    "gpu_peak_mib": 4640,
+    "ollama": "0.40.21",
+    "pause_every": 10,
+    "same_concept_as_earlier": 408,
+    "earlier_correct": 6
+   },
+   {
+    "model_key": "qwen2.5-7b",
+    "model": "Qwen2.5-7B",
+    "condition": "tools_noorac",
+    "setting": "Search",
+    "n": 484,
+    "correct": 61,
+    "accuracy": 12.6,
+    "ci95": [
+     9.7,
+     15.7
+    ],
+    "latency_median_s": 1.48,
+    "model_loaded_mib": 4535,
+    "gpu_peak_mib": 4640,
+    "ollama": "0.40.21",
+    "pause_every": 10,
+    "same_concept_as_earlier": 464,
+    "earlier_correct": 61,
+    "covered_items": 134,
+    "selected_covered_items": 60
+   }
+  ],
+  "paired": {
+   "closed": {
+    "diff": 0.2,
+    "ci95": [
+     -0.8,
+     1.2
+    ]
+   },
+   "tools_noorac": {
+    "diff": 2.7,
+    "ci95": [
+     0.6,
+     4.8
+    ]
+   }
+  },
+  "examples": [
+   {
+    "uid": "fintagging:fincl_subset:test:10",
+    "query": "table: <entity> 614.2 </entity> <entity type> monetaryItemType </entity type> <context> Net Income | 614.2 | 614.2 </context>",
+    "value": "614.2",
+    "gold": "us-gaap:NetIncomeLoss",
+    "candidates_shown": [
+     "us-gaap:FairValueInputsLevel2Member",
+     "us-gaap:RestructuringReserveSettledWithoutCash2",
+     "us-gaap:FinancingReceivableModificationsNumberOfContracts2",
+     "us-gaap:FinancingReceivableModificationsPostModificationRecordedInvestment2",
+     "us-gaap:FinancingReceivableModificationsPreModificationRecordedInvestment2"
+    ],
+    "candidates_total": 100,
+    "gold_rank": 21,
+    "answers": [
+     {
+      "model": "Qwen2.5-3B",
+      "pred": "us-gaap:NetIncomeLossAbstract",
+      "in_candidates": true,
+      "verdict": "fail"
+     },
+     {
+      "model": "Qwen2.5-7B",
+      "pred": "us-gaap:NetIncomeLoss",
+      "in_candidates": true,
+      "verdict": "pass"
+     }
+    ],
+    "why": "The correct concept is among the candidates. The 7B model picks it; the 3B model picks another candidate (a selection error)."
+   },
+   {
+    "uid": "fintagging:fincl_subset:test:0",
+    "query": "table: <entity> 19 </entity> <entity type> monetaryItemType </entity type> <context> Electric \u2014 Other revenues | $ | 25 | $ | 22 | $ | 19 </context>",
+    "value": "19",
+    "gold": "us-gaap:RevenueNotFromContractWithCustomerOther",
+    "candidates_shown": [
+     "us-gaap:Revenues",
+     "us-gaap:RevenuesAbstract",
+     "us-gaap:RelatedPartyTransactionOtherRevenuesFromTransactionsWithRelatedParty",
+     "us-gaap:BilledRevenuesMember",
+     "us-gaap:UnbilledRevenuesMember"
+    ],
+    "candidates_total": 100,
+    "gold_rank": null,
+    "answers": [
+     {
+      "model": "Qwen2.5-3B",
+      "pred": "us-gaap:ElectricOtherRevenues",
+      "in_candidates": false,
+      "verdict": "fail"
+     },
+     {
+      "model": "Qwen2.5-7B",
+      "pred": "us-gaap:Revenues",
+      "in_candidates": true,
+      "verdict": "fail"
+     }
+    ],
+    "why": "The correct concept is not among the 100 candidates, so neither model can answer correctly (a retrieval error)."
+   }
+  ],
+  "instruction": "You are an XBRL tagging expert. Map the numerical entity below to the single most appropriate US-GAAP 2024 taxonomy concept, given its type and context. Reply only with JSON: {\"result\": \"us-gaap:ConceptName\"}",
+  "earlier_runtimes": [
+   "ollama 0.40.16",
+   "unrecorded"
+  ]
+ },
  "oracle_check": {
   "items": 484,
   "given_type_equals_gold_type": 484

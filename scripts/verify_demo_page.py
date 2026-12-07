@@ -7,6 +7,7 @@ and the taxonomy file, then checks that each recomputed value is on the page and
 page is one of them. It also checks the claims the page makes in words. It exits non-zero on any problem.
 """
 import json
+import os
 import re
 import statistics
 import sys
@@ -151,22 +152,93 @@ def main(page_path):
     ok("published GPT-4o", f"{100 * 0.1829:.1f}%")
     ok("published Llama-3.1-8B", f"{100 * 0.0913:.1f}%")
     ok("confidence level", "95%")
-    # examples: row text, number, gold and Qwen2.5-7B oracle-search prediction must match the raw files
-    qg = {x["uid"]: x for x in jl(ROOT / "results/generations/qwen2.5-7b__concept_tagging__tools__s0.jsonl")}
-    for uid in ("fintagging:fincl_subset:test:10", "fintagging:fincl_subset:test:1"):
-        it, x = test[uid], qg[uid]
-        row = re.search(r"<context>(.*?)</context>", it["input"]["query"], re.S).group(1).strip()
-        for label, val in (("row", row), ("gold", it["gold"]["concepts"][0]),
-                           ("prediction", scorers.parse_concept(x["output"])), ("number", it["input"]["entity"])):
-            need(val in page, f"example {uid} {label} not on page: {val}")
-        ok(f"example {uid} number", it["input"]["entity"])
-        ok(f"example {uid} row numbers", " ".join(re.findall(r"\d[\d.,]*", row)))
+    # test-set description in the first paragraph, with numbered references [1] [2] listed at the bottom
+    summary = json.loads((ROOT / "data/v1/summary.json").read_text(encoding="utf-8"))
+    after_dedup = sum(1 for i in test.values() if i["subset"] == "fincl_subset")
+    ok("released items", "500")
+    ok("duplicates merged", str(500 - after_dedup))
+    ok("conflicting items removed", str(after_dedup - len(fincl)))
+    need(after_dedup - len(fincl) == summary["flags"]["concept_tagging:ambiguous"], "conflict count differs from data/v1/summary.json")
+    for ref in ("FinTagging [1]", "XBRL-Agent [2]", "References", "arXiv:2505.20650"):
+        need(ref in page, f"citation text missing: {ref}")
+
+    # Prof. Liu's two-model table (3 Dec): recomputed from the four n484 profile files, independently of data.js
+    prof = Path(os.environ.get("TWO_MODEL_PROFILE_DIR") or ROOT / "results/profile/rtx-4050-laptop-gpu")
+    tm_files = {(m, t): prof / f"{m}__{t}__n{len(fincl)}.json" for m in ("qwen2.5-3b", "qwen2.5-7b")
+                for t in ("closed", "tools_noorac")}
+    if all(f.exists() for f in tm_files.values()):
+        need("Two models on the same" in page, "two-model profiles exist but the page has no two-model table")
+        uids = sorted(i["uid"] for i in fincl)
+        tm = {}
+        for (m, t), f in tm_files.items():
+            d = json.loads(f.read_text(encoding="utf-8"))
+            need([r["uid"] for r in d["per_item"]] == uids, f"two-model {m} {t}: not the {len(fincl)} scored items")
+            need(d["on_ac_power"] is not False, f"two-model {m} {t} profiled on battery")
+            ex = [scorers.concept_exact(r["answer"], test[r["uid"]]["gold"])["exact"] for r in d["per_item"]]
+            tm[(m, t)] = (d, ex)
+            lo, hi = stats.bootstrap_ci(ex)
+            ok(f"two-model {m} {t} accuracy", f"{100 * sum(ex) / len(ex):.1f}%")
+            ok(f"two-model {m} {t} correct", f"{int(sum(ex))} / {len(ex)}")
+            ok(f"two-model {m} {t} interval", f"{100 * lo:.1f}–{100 * hi:.1f}%")
+            ok(f"two-model {m} {t} time", f"{statistics.median(r['wall_s'] for r in d['per_item']):.2f} s")
+            ok(f"two-model {m} {t} model memory", f"{d['summary']['memory_peak_mib']['ollama_size_mib']:,} MiB")
+            ok(f"two-model {m} {t} gpu peak", f"{d['summary']['gpu_peak_minus_baseline_mib']:,} MiB")
+            ok("two-model pause interval", str(d["pauses"]["every"]))
+            ok("two-model ollama", d["ollama_version"])
+        same, changed = [], []
+        for (m, t), (d, ex) in tm.items():
+            old = {x["uid"]: x["output"] for x in jl(ROOT / f"results/generations/{m}__concept_tagging__{t}__s0.jsonl")}
+            same.append(sum(scorers.parse_concept(old[r["uid"]]) == scorers.parse_concept(r["answer"]) for r in d["per_item"]))
+            before = int(sum(win[(m, t)]))
+            if before != int(sum(ex)):
+                changed.append(f"({int(sum(ex))} here, {before} below)")
+        ok("two-model same concept range", f"{min(same)}–{max(same)} of {len(uids)}")
+        ok("earlier ollama", "0.40.16")
+        for c in changed:
+            ok("two-model changed score " + c, c)
+        if not changed:
+            need("every score is unchanged" in page, "page should say every score is unchanged")
+        g7 = {x["uid"]: x for x in jl(ROOT / "results/generations/qwen2.5-7b__concept_tagging__tools_noorac__s0.jsonl")}
+        cov = {u: any(c in g7[u]["tool_log"]["candidates"] for c in test[u]["gold"]["concepts"]) for u in uids}
+        ok("two-model covered", f"{sum(cov.values())} of {len(uids)}")
+        ok("two-model ceiling", f"{100 * sum(cov.values()) / len(uids):.1f}%")
+        a, b = tm[("qwen2.5-3b", "tools_noorac")][1], tm[("qwen2.5-7b", "tools_noorac")][1]
+        pb = stats.paired_bootstrap(a, b)
+        ok("two-model paired diff", f"{100 * pb['diff']:.1f} points (95% interval {100 * pb['ci'][0]:.1f} to {100 * pb['ci'][1]:.1f})")
+        # the prompt shown is the real instruction; each example's query, candidates, gold and answers are real
+        need(prompts.FINCL_INSTRUCTION in page, "the prompt instruction on the page differs from fineval/prompts.py")
+        ok("prompt instruction", prompts.FINCL_INSTRUCTION)
+        ans = {m: {r["uid"]: r["answer"] for r in tm[(m, "tools_noorac")][0]["per_item"]} for m in ("qwen2.5-3b", "qwen2.5-7b")}
+        shown = 0
+        for u in uids:
+            q = test[u]["input"]["query"]
+            if f"Input Query: {q}" not in page:
+                continue
+            shown += 1
+            cands = g7[u]["tool_log"]["candidates"]
+            gold = test[u]["gold"]["concepts"][0]
+            need(f'Candidate Tags: [{", ".join(chr(34) + c + chr(34) for c in cands[:5])}, ... {len(cands)} in all]' in page,
+                 f"example {u}: candidates on the page are not the search's top 5")
+            need(gold in page, f"example {u}: gold {gold} not on page")
+            for m in ans:
+                need(scorers.parse_concept(ans[m][u]) in page, f"example {u}: {m} answer not on page")
+                if scorers.parse_concept(ans[m][u]) not in cands:
+                    need("(not one of the candidates)" in page, f"example {u}: {m} answer is outside the candidates, page must say so")
+            ok(f"example {u} query numbers", " ".join(re.findall(r"\d[\d.,]*", q)))
+            if gold in cands:
+                ok(f"example {u} gold rank", f"position {cands.index(gold) + 1}")
+            ok("example shortened to", f"{5} of {len(cands)} candidates")
+        need(shown == 2, f"expected 2 worked examples on the page, found {shown}")
+        ok("example 1 heading", "Example 1")
+        ok("example 2 heading", "Example 2")
+        ok("quantisation", "4-bit")
 
     for label, val in expected.items():
-        if "row numbers" not in label:
+        if "row numbers" not in label and "query numbers" not in label:
             need(val in page, f"MISSING on page: {label} = {val}")
     # every number on the page must be explained by a recomputed value (or a model / hardware name)
-    text = re.sub(r"us-gaap:\S+", " ", page)
+    body = page.split("\nReferences\n")[0]
+    text = re.sub(r"us-gaap:\S+", " ", body)
     text = re.sub(NAMES + r"|US-GAAP|XBRL|SEC|RTX 4050|i5-13420H|13th Gen|Apple M4|CC-BY-4.0", " ", text)
     allowed = set()
     for v in expected.values():

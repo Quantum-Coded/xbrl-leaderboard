@@ -240,6 +240,7 @@ def main(argv=None):
                      "eval_s": round(out.get("eval_duration", 0) / ns, 4),
                      "prompt_tokens": out.get("prompt_eval_count"), "eval_tokens": out.get("eval_count"),
                      "num_ctx": num_ctx,
+                     "answer": out["message"]["content"],
                      "exact": score_item(args.task, args.track, out["message"]["content"], it["gold"])})
     sampler.stop.set()
     sampler.join()

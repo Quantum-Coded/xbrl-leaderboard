@@ -8,6 +8,7 @@ Usage: PYTHONUTF8=1 python scripts/build_demo.py
 Writes demo/data.js (loaded by demo/index.html) and results/audit/demo_numbers.json
 """
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -15,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from fineval import scorers, stats  # noqa: E402
+from fineval import prompts, scorers, stats  # noqa: E402
 
 # (run key, name on the page, parameters in billions), ordered by size
 MODELS = [("qwen2.5-1.5b", "Qwen2.5-1.5B", 1.5), ("gemma2-2b", "Gemma-2-2B", 2.6), ("qwen2.5-3b", "Qwen2.5-3B", 3.1),
@@ -136,6 +137,94 @@ def calc_cost():
     return {"rows": rows}
 
 
+TWO_MODELS = (("qwen2.5-3b", "Qwen2.5-3B"), ("qwen2.5-7b", "Qwen2.5-7B"))
+TWO_TRACKS = (("closed", "No tools"), ("tools_noorac", "Search"))
+SHOWN_CANDIDATES = 5
+
+
+def two_model(test, fincl, audit):
+    """Prof. Liu's 3 Dec request: two models, the same 484 items, accuracy + latency + peak memory from ONE
+    profiled run each (scripts/run_two_model.sh). Returns None until all four profile files exist."""
+    prof = Path(os.environ.get("TWO_MODEL_PROFILE_DIR") or ROOT / "results/profile/rtx-4050-laptop-gpu")
+    files = {(m, t): prof / f"{m}__{t}__n{len(fincl)}.json" for m, _ in TWO_MODELS for t, _ in TWO_TRACKS}
+    if not all(f.exists() for f in files.values()):
+        return None
+    uids = [i["uid"] for i in sorted(fincl, key=lambda i: i["uid"])]
+    rows, per = [], {}
+    for (m, mname) in TWO_MODELS:
+        for t, tname in TWO_TRACKS:
+            d = json.loads(files[(m, t)].read_text(encoding="utf-8"))
+            assert [r["uid"] for r in d["per_item"]] == uids, (m, t, "not the same items in the same order")
+            assert d["on_ac_power"] is not False, (m, t, "profile made on battery")
+            pk = d["summary"]["memory_peak_mib"]
+            assert pk["ollama_size_vram_mib"] == pk["ollama_size_mib"], (m, t, "not fully on the GPU")
+            xs = []
+            for r in d["per_item"]:
+                e = scorers.concept_exact(r["answer"], test[r["uid"]]["gold"])["exact"]
+                assert e == r["exact"], (m, t, r["uid"], "rescore differs from the profiler")
+                xs.append(e)
+            per[(m, t)] = {r["uid"]: r for r in d["per_item"]}
+            old = {g["uid"]: g["output"] for g in load_jsonl(ROOT / f"results/generations/{m}__concept_tagging__{t}__s0.jsonl")}
+            same = sum(scorers.parse_concept(old[r["uid"]]) == scorers.parse_concept(r["answer"]) for r in d["per_item"])
+            earlier = int(sum(scorers.concept_exact(old[u], test[u]["gold"])["exact"] for u in uids))
+            lo, hi = stats.bootstrap_ci(xs)
+            rows.append({"model_key": m, "model": mname, "condition": t, "setting": tname, "n": len(xs),
+                         "correct": int(sum(xs)), "accuracy": round(100 * sum(xs) / len(xs), 1),
+                         "ci95": [round(100 * lo, 1), round(100 * hi, 1)],
+                         "latency_median_s": round(d["summary"]["latency_median_s"], 2),
+                         "model_loaded_mib": pk["ollama_size_mib"],
+                         "gpu_peak_mib": d["summary"]["gpu_peak_minus_baseline_mib"],
+                         "ollama": d["ollama_version"], "pause_every": (d.get("pauses") or {}).get("every"),
+                         "same_concept_as_earlier": same, "earlier_correct": earlier})
+            audit.append(f"[two-model] {m} {t}: rescored {int(sum(xs))}/{len(xs)} == profiler")
+    # the Search candidates are the same BM25 list for every model; take them from the saved full run
+    cands = {g["uid"]: g["tool_log"]["candidates"]
+             for g in load_jsonl(ROOT / "results/generations/qwen2.5-7b__concept_tagging__tools_noorac__s0.jsonl")}
+    covered = {u: any(c in cands[u] for c in test[u]["gold"]["concepts"]) for u in uids}
+    paired = {}
+    for t, _ in TWO_TRACKS:
+        a = [per[(TWO_MODELS[0][0], t)][u]["exact"] for u in uids]
+        b = [per[(TWO_MODELS[1][0], t)][u]["exact"] for u in uids]
+        p = stats.paired_bootstrap(a, b)
+        paired[t] = {"diff": round(100 * p["diff"], 1), "ci95": [round(100 * p["ci"][0], 1), round(100 * p["ci"][1], 1)]}
+    for r in rows:
+        if r["condition"] == "tools_noorac":
+            both = sum(1 for u in uids if covered[u] and per[(r["model_key"], "tools_noorac")][u]["exact"])
+            r.update(covered_items=sum(covered.values()), selected_covered_items=both)
+
+    # two illustrative items (Search): a selection difference and a retrieval failure; short, plain rows only
+    def short(u):
+        return len(test[u]["input"]["query"]) <= 420
+
+    small, large = (per[(m, "tools_noorac")] for m, _ in TWO_MODELS)
+    pick_sel = next(u for u in uids if short(u) and covered[u] and large[u]["exact"] and not small[u]["exact"])
+    pick_ret = next(u for u in uids if short(u) and not covered[u] and not large[u]["exact"] and not small[u]["exact"])
+
+    def example(u, why):
+        it = test[u]
+        gold = it["gold"]["concepts"][0]
+        return {"uid": u, "query": it["input"]["query"], "value": it["input"]["entity"], "gold": gold,
+                "candidates_shown": cands[u][:SHOWN_CANDIDATES], "candidates_total": len(cands[u]),
+                "gold_rank": cands[u].index(gold) + 1 if gold in cands[u] else None,
+                "answers": [{"model": mname, "pred": scorers.parse_concept(per[(m, "tools_noorac")][u]["answer"]),
+                             "in_candidates": scorers.parse_concept(per[(m, "tools_noorac")][u]["answer"]) in cands[u],
+                             "verdict": "pass" if per[(m, "tools_noorac")][u]["exact"] else "fail"}
+                            for m, mname in TWO_MODELS],
+                "why": why}
+
+    examples = [
+        example(pick_sel, "The correct concept is among the candidates. The 7B model picks it; the 3B model picks "
+                          "another candidate (a selection error)."),
+        example(pick_ret, "The correct concept is not among the 100 candidates, so neither model can answer "
+                          "correctly (a retrieval error)."),
+    ]
+    earlier_ollama = sorted({json.loads((ROOT / f"results/generations/{m}__concept_tagging__{t}__s0.meta.json")
+                                        .read_text(encoding="utf-8")).get("runtime") or "unrecorded"
+                             for m, _ in TWO_MODELS for t, _ in TWO_TRACKS})
+    return {"rows": rows, "paired": paired, "examples": examples, "instruction": prompts.FINCL_INSTRUCTION,
+            "earlier_runtimes": earlier_ollama}
+
+
 def calc_runs(audit):
     test = {i["uid"]: i for i in load_jsonl(ROOT / "data/v1/test/financial_calc.jsonl")}
     items = [i for i in test.values() if i["primary"]]
@@ -222,6 +311,7 @@ def main():
         "cost": {name: cost_block(prof) for name, _, prof in MACHINES},
         "calc": calc_runs(audit),
         "paired_search_minus_closed": paired, "examples": examples,
+        "two_model": two_model(test, fincl, audit),
         "oracle_check": {"items": len(fincl), "given_type_equals_gold_type": type_equal},
         "dedup": {"records": summary["records_loaded"], "unique": summary["clusters"],
                   "text_joins": summary["joins"]["exact_text"], "id_joins": summary["joins"]["same_source_id"],
