@@ -25,3 +25,29 @@ Candidate Tags: ["us-gaap:Revenues", "us-gaap:RevenuesAbstract", "us-gaap:Relate
 \end{itemize}
 \emph{Why:} The correct concept is not among the 100 candidates, so neither model can answer correctly (a retrieval error).\par}
 
+\textbf{Example 3.}
+\begin{shaded}\footnotesize\ttfamily\raggedright
+Input Query: table: <entity> 8035929 </entity> <entity type> monetaryItemType </entity type> <context> Property and equipment, net | 8,035,929 | ​ ​ | 7,228,331 </context>\\
+Candidate Tags: ["us-gaap:PropertyPlantAndEquipmentNet", "us-gaap:PropertyPlantAndEquipmentNetAbstract", "us-gaap:PropertyPlantAndEquipmentOtherNet", "us-gaap:PropertyPlantAndEquipmentOwnedNet", "us-gaap:PropertyPlantAndEquipmentOtherNetAbstract", \textit{\dots{} 100 in all}]
+\end{shaded}
+\vspace{-6pt}
+{\small Correct concept: \texttt{us-gaap:PropertyPlantAndEquipmentNet}. In the candidates: yes, at position 1 of 100. Answers:
+\begin{itemize}
+\item Qwen2.5-3B: \texttt{us-gaap:PropertyPlantAndEquipmentNet} --- \textbf{correct}
+\item Qwen2.5-7B: \texttt{us-gaap:PropertyPlantAndEquipmentNet} --- \textbf{correct}
+\end{itemize}
+\emph{Why:} The correct concept is among the candidates and both models pick it.\par}
+
+\textbf{Example 4.}
+\begin{shaded}\footnotesize\ttfamily\raggedright
+Input Query: table: <entity> 10073 </entity> <entity type> monetaryItemType </entity type> <context> Total Assets | \$ | 10,073 | \$ | 9,714 </context>\\
+Candidate Tags: ["us-gaap:AssetsTotalMember", "us-gaap:LiabilitiesTotalMember", "us-gaap:InvestmentCompanyTotalReturn", "us-gaap:StockholdersEquityTotalMember", "us-gaap:TotalReturnSwapMember", \textit{\dots{} 100 in all}]
+\end{shaded}
+\vspace{-6pt}
+{\small Correct concept: \texttt{us-gaap:Assets}. In the candidates: yes, at position 58 of 100. Answers:
+\begin{itemize}
+\item Qwen2.5-3B: \texttt{us-gaap:AssetsMember} --- \textbf{wrong}
+\item Qwen2.5-7B: \texttt{us-gaap:AssetsTotalMember} --- \textbf{wrong}
+\end{itemize}
+\emph{Why:} The correct concept is among the candidates, but both models pick another one (a selection error for both).\par}
+

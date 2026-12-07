@@ -199,6 +199,8 @@ def two_model(test, fincl, audit):
     small, large = (per[(m, "tools_noorac")] for m, _ in TWO_MODELS)
     pick_sel = next(u for u in uids if short(u) and covered[u] and large[u]["exact"] and not small[u]["exact"])
     pick_ret = next(u for u in uids if short(u) and not covered[u] and not large[u]["exact"] and not small[u]["exact"])
+    pick_both = next(u for u in uids if short(u) and covered[u] and large[u]["exact"] and small[u]["exact"])
+    pick_miss = next(u for u in uids if short(u) and covered[u] and not large[u]["exact"] and not small[u]["exact"])
 
     def example(u, why):
         it = test[u]
@@ -217,6 +219,9 @@ def two_model(test, fincl, audit):
                           "another candidate (a selection error)."),
         example(pick_ret, "The correct concept is not among the 100 candidates, so neither model can answer "
                           "correctly (a retrieval error)."),
+        example(pick_both, "The correct concept is among the candidates and both models pick it."),
+        example(pick_miss, "The correct concept is among the candidates, but both models pick another one "
+                           "(a selection error for both)."),
     ]
     earlier_ollama = sorted({json.loads((ROOT / f"results/generations/{m}__concept_tagging__{t}__s0.meta.json")
                                         .read_text(encoding="utf-8")).get("runtime") or "unrecorded"
@@ -352,6 +357,13 @@ def main():
     }
     (ROOT / "demo").mkdir(exist_ok=True)
     (ROOT / "demo/data.js").write_text("window.DEMO_DATA = " + json.dumps(data, indent=1) + ";\n", encoding="utf-8")
+    # stamp the data file's hash into the page, so a browser never pairs a new page with a cached old data.js
+    import hashlib
+    stamp = hashlib.sha256((ROOT / "demo/data.js").read_bytes()).hexdigest()[:10]
+    page = (ROOT / "demo/index.html").read_text(encoding="utf-8")
+    page = re.sub(r'<script src="data\.js(\?v=[0-9a-f]+)?"></script>', f'<script src="data.js?v={stamp}"></script>', page)
+    with open(ROOT / "demo/index.html", "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
     (ROOT / "results/audit").mkdir(parents=True, exist_ok=True)
     (ROOT / "results/audit/demo_numbers.json").write_text(json.dumps({"checks": audit, **data}, indent=1), encoding="utf-8")
     print("\n".join(audit))

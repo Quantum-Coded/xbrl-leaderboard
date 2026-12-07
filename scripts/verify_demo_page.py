@@ -228,9 +228,9 @@ def main(page_path):
             if gold in cands:
                 ok(f"example {u} gold rank", f"position {cands.index(gold) + 1}")
             ok("example shortened to", f"{5} of {len(cands)} candidates")
-        need(shown == 2, f"expected 2 worked examples on the page, found {shown}")
-        ok("example 1 heading", "Example 1")
-        ok("example 2 heading", "Example 2")
+        need(shown == 4, f"expected 4 worked examples on the page, found {shown}")
+        for k in range(1, 5):
+            ok(f"example {k} heading", f"Example {k}")
         ok("quantisation", "4-bit")
         # the full list: every question with its gold concept, its rank and both Search answers, recomputed here
         need(f"All {len(uids)} questions" in page, "the full question list heading is missing")

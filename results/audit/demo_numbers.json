@@ -2253,6 +2253,66 @@
      }
     ],
     "why": "The correct concept is not among the 100 candidates, so neither model can answer correctly (a retrieval error)."
+   },
+   {
+    "uid": "fintagging:fincl_subset:test:114",
+    "query": "table: <entity> 8035929 </entity> <entity type> monetaryItemType </entity type> <context> Property and equipment, net | 8,035,929 | \u200b \u200b | 7,228,331 </context>",
+    "value": "8035929",
+    "gold": "us-gaap:PropertyPlantAndEquipmentNet",
+    "candidates_shown": [
+     "us-gaap:PropertyPlantAndEquipmentNet",
+     "us-gaap:PropertyPlantAndEquipmentNetAbstract",
+     "us-gaap:PropertyPlantAndEquipmentOtherNet",
+     "us-gaap:PropertyPlantAndEquipmentOwnedNet",
+     "us-gaap:PropertyPlantAndEquipmentOtherNetAbstract"
+    ],
+    "candidates_total": 100,
+    "gold_rank": 1,
+    "answers": [
+     {
+      "model": "Qwen2.5-3B",
+      "pred": "us-gaap:PropertyPlantAndEquipmentNet",
+      "in_candidates": true,
+      "verdict": "pass"
+     },
+     {
+      "model": "Qwen2.5-7B",
+      "pred": "us-gaap:PropertyPlantAndEquipmentNet",
+      "in_candidates": true,
+      "verdict": "pass"
+     }
+    ],
+    "why": "The correct concept is among the candidates and both models pick it."
+   },
+   {
+    "uid": "fintagging:fincl_subset:test:110",
+    "query": "table: <entity> 10073 </entity> <entity type> monetaryItemType </entity type> <context> Total Assets | $ | 10,073 | $ | 9,714 </context>",
+    "value": "10073",
+    "gold": "us-gaap:Assets",
+    "candidates_shown": [
+     "us-gaap:AssetsTotalMember",
+     "us-gaap:LiabilitiesTotalMember",
+     "us-gaap:InvestmentCompanyTotalReturn",
+     "us-gaap:StockholdersEquityTotalMember",
+     "us-gaap:TotalReturnSwapMember"
+    ],
+    "candidates_total": 100,
+    "gold_rank": 58,
+    "answers": [
+     {
+      "model": "Qwen2.5-3B",
+      "pred": "us-gaap:AssetsMember",
+      "in_candidates": true,
+      "verdict": "fail"
+     },
+     {
+      "model": "Qwen2.5-7B",
+      "pred": "us-gaap:AssetsTotalMember",
+      "in_candidates": true,
+      "verdict": "fail"
+     }
+    ],
+    "why": "The correct concept is among the candidates, but both models pick another one (a selection error for both)."
    }
   ],
   "instruction": "You are an XBRL tagging expert. Map the numerical entity below to the single most appropriate US-GAAP 2024 taxonomy concept, given its type and context. Reply only with JSON: {\"result\": \"us-gaap:ConceptName\"}",

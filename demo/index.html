@@ -43,6 +43,8 @@ td.r,td:first-child{white-space:nowrap}
 .prompt{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;background:#151e1a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px}
 .prompt .q{color:var(--accent)}
 .items{font-size:12px}.items td{vertical-align:top}.items td.q{min-width:280px;max-width:420px;overflow-wrap:anywhere}.items td code{overflow-wrap:anywhere;word-break:break-all}.items td:nth-child(n+4){min-width:160px}.items td:nth-child(5){min-width:0}
+#itemtable:not(.open) tr.more{display:none}
+#moreitems summary{cursor:pointer;margin-top:10px}
 #itemfilter{background:#151e1a;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .lede a,.refs a,.note a,.card p a{color:var(--accent)}
 .card p{margin:0 0 8px}
@@ -95,7 +97,7 @@ td.r,td:first-child{white-space:nowrap}
     <li>[1] Y. Wang et al. FinTagging: Benchmarking LLMs for Extracting and Structuring Financial Information.
       <a href="https://arxiv.org/abs/2505.20650">arXiv:2505.20650</a>.
       Data and code: <a href="https://github.com/The-FinAI/FinTagging">github.com/The-FinAI/FinTagging</a> (data CC-BY-4.0).</li>
-    <li>[2] S. Han et al. XBRL Agent: Leveraging Large Language Models for Financial Report Analysis. ICAIF.
+    <li>[2] S. Han et al. XBRL Agent: Leveraging Large Language Models for Financial Report Analysis.
       Proc. 5th ACM International Conference on AI in Finance (ICAIF 2024), pp. 856&ndash;864.
       <a href="https://doi.org/10.1145/3677052.3698614">doi:10.1145/3677052.3698614</a>.
       Data and code: <a href="https://github.com/KirkHan0920/XBRL-Agent">github.com/KirkHan0920/XBRL-Agent</a> (MIT).</li>
@@ -104,15 +106,18 @@ td.r,td:first-child{white-space:nowrap}
       Foundations and Trends in Information Retrieval 3(4):333&ndash;389, 2009.
       <a href="https://doi.org/10.1561/1500000019">doi:10.1561/1500000019</a>.</li>
     <li>[5] B. Efron and R. J. Tibshirani. An Introduction to the Bootstrap. Chapman &amp; Hall, 1994.</li>
+  </ol>
+  <details class="dim"><summary style="cursor:pointer">Show 1 more reference</summary>
+  <ol class="refs">
     <li>[6] P. Belcak et al. Small Language Models are the Future of Agentic AI.
       <a href="https://arxiv.org/abs/2506.02153">arXiv:2506.02153</a>.</li>
-  </ol>
+  </ol></details>
   <p class="dim" style="margin-top:18px">
   Code, saved model answers and the commands to re-check every number:
   <a style="color:var(--accent)" href="https://github.com/Quantum-Coded/xbrl-leaderboard">github.com/Quantum-Coded/xbrl-leaderboard</a>.</p>
 </div>
 
-<script src="data.js"></script>
+<script src="data.js?v=d4f2e3eef5"></script>
 <script>
 const D = window.DEMO_DATA, T = D.task, C = D.calc;
 const fmt = n => n.toLocaleString('en-US');
@@ -187,29 +192,44 @@ if (TM) {
         `${a.in_candidates ? '' : ' <span class="dim">(not one of the candidates)</span>'}</span>`).join('') +
       `<span>Why</span><span>${esc(x.why)}</span></div></div>`).join('');
 
-  // every question, not only the two examples above
-  const IT = TM.items || [];
-  const cell = r => `<code style="color:${r.ok ? 'var(--accent)' : 'var(--red)'}">${esc(r.pred || '(no answer)')}</code>`;
-  const itemRow = it => `<tr><td>${it.n}</td><td>${esc(it.value)}</td><td class="q">${esc(it.row)}</td><td><code>${esc(it.gold)}</code></td>` +
-    `<td class="r">${it.gold_rank || '&ndash;'}</td>` +
-    TM.rows.filter(r => r.condition === 'tools_noorac').map(r => `<td>${cell(it[r.model_key + '__tools_noorac'])}</td>`).join('') + `</tr>`;
+  // every question, not only the worked examples above: 5 rows shown, the rest behind an arrow
+  const IT = TM.items || [], FIRST = 5;
+  const csvLink = `<a href="two_model_items.csv">two_model_items.csv</a>`;
   const allBox = document.createElement('div');
-  allBox.innerHTML = `
+  if (!IT.length) {
+    allBox.innerHTML = `<h2>All questions</h2><div class="card"><p>Every question with its correct concept and both models' answers
+      is in the downloadable file ${csvLink}.</p></div>`;
+  } else {
+    const cell = r => `<code style="color:${r.ok ? 'var(--accent)' : 'var(--red)'}">${esc(r.pred || '(no answer)')}</code>`;
+    const itemRow = (it, k) => `<tr${k >= FIRST ? ' class="more"' : ''} data-text="${esc(JSON.stringify(it).toLowerCase())}">` +
+      `<td>${it.n}</td><td>${esc(it.value)}</td><td class="q">${esc(it.row)}</td><td><code>${esc(it.gold)}</code></td>` +
+      `<td class="r">${it.gold_rank || '&ndash;'}</td>` +
+      TM.rows.filter(r => r.condition === 'tools_noorac').map(r => `<td>${cell(it[r.model_key + '__tools_noorac'])}</td>`).join('') + `</tr>`;
+    allBox.innerHTML = `
     <h2>All ${IT.length} questions</h2>
-    <div class="card"><p class="dim">The two examples above are picked to illustrate; here is every question with its correct concept and the answers of both
-      models in the Search setting (green = correct). <b>Rank</b> is the correct concept's position among the ${T.candidates} search candidates
-      (&ndash; = not among them). The answers in the No tools setting are in the downloadable file
-      <a href="two_model_items.csv">two_model_items.csv</a>.</p>
-      <details><summary>Show all ${IT.length} questions</summary>
-      <input id="itemfilter" placeholder="Filter by any word, e.g. Revenue" style="margin:10px 0;width:100%">
-      <div style="overflow-x:auto"><table class="items"><thead><tr><th>#</th><th>Number</th><th>Text from the filing</th><th>Correct concept</th><th class="r">Rank</th>` +
+    <div class="card"><p class="dim">Every question with its correct concept and both models' answers in the Search setting (green = correct).
+      <b>Rank</b> is the correct concept's position among the ${T.candidates} search candidates (&ndash; = not among them).
+      All answers, the No tools setting included, are in the downloadable file ${csvLink}.</p>
+      <input id="itemfilter" placeholder="Filter by any word, e.g. Revenue" style="margin:10px 0;width:100%" hidden>
+      <div style="overflow-x:auto"><table class="items" id="itemtable"><thead><tr><th>#</th><th>Number</th><th>Text from the filing</th><th>Correct concept</th><th class="r">Rank</th>` +
       TM.rows.filter(r => r.condition === 'tools_noorac').map(r => `<th>${r.model}</th>`).join('') +
-      `</tr></thead><tbody id="itembody">${IT.map(itemRow).join('')}</tbody></table></div></details></div>`;
+      `</tr></thead><tbody>${IT.map(itemRow).join('')}</tbody></table></div>
+      <details id="moreitems"><summary>Show all ${IT.length} questions</summary></details></div>`;
+  }
   document.getElementById('two').appendChild(allBox);
-  document.getElementById('itemfilter').addEventListener('input', e => {
-    const q = e.target.value.toLowerCase();
-    document.getElementById('itembody').innerHTML = IT.filter(it => JSON.stringify(it).toLowerCase().includes(q)).map(itemRow).join('');
-  });
+  const more = document.getElementById('moreitems');
+  if (more) {
+    const table = document.getElementById('itemtable'), filter = document.getElementById('itemfilter');
+    more.addEventListener('toggle', () => {
+      table.classList.toggle('open', more.open);
+      filter.hidden = !more.open;
+      more.querySelector('summary').textContent = more.open ? `Show only the first ${FIRST}` : `Show all ${IT.length} questions`;
+    });
+    filter.addEventListener('input', e => {
+      const q = e.target.value.toLowerCase();
+      for (const tr of table.tBodies[0].rows) tr.style.display = tr.dataset.text.includes(q) ? '' : 'none';
+    });
+  }
 }
 
 // ---- accuracy matrix: models x conditions, sorted by the best score without the oracle hint
