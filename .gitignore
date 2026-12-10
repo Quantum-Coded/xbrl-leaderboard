@@ -28,3 +28,9 @@ data/v1/sft/*.jsonl
 data/cache/
 # professor documents stay local (repo is public)
 docs/references/
+
+# local secrets
+.env
+
+# FinanceBench-derived answers and checks (CC-BY-NC) stay local
+results/financebench_check/
