@@ -160,9 +160,9 @@ def main(page_path):
     ok("conflicting items removed", str(after_dedup - len(fincl)))
     need(after_dedup - len(fincl) == summary["flags"]["concept_tagging:ambiguous"], "conflict count differs from data/v1/summary.json")
     for ref in ("FinTagging [1]", "XBRL-Agent [2]", "References", "arXiv:2505.20650"):
-        need(ref in page, f"citation text missing: {ref}")
+        need(ref.lower() in page.lower(), f"citation text missing: {ref}")
 
-    # Prof. Liu's two-model table (3 Dec): recomputed from the four n484 profile files, independently of data.js
+    # Dr. Liu's two-model table (3 Dec): recomputed from the four n484 profile files, independently of data.js
     prof = Path(os.environ.get("TWO_MODEL_PROFILE_DIR") or ROOT / "results/profile/rtx-4050-laptop-gpu")
     tm_files = {(m, t): prof / f"{m}__{t}__n{len(fincl)}.json" for m in ("qwen2.5-3b", "qwen2.5-7b")
                 for t in ("closed", "tools_noorac")}
@@ -259,7 +259,7 @@ def main(page_path):
         if "row numbers" not in label and "query numbers" not in label:
             need(val in page, f"MISSING on page: {label} = {val}")
     # every number on the page must be explained by a recomputed value (or a model / hardware name)
-    body = page.split("\nReferences\n")[0]
+    body = re.split(r"\nReferences\n", page, flags=re.I)[0]  # headings may render in capitals
     text = re.sub(r"us-gaap:\S+", " ", body)
     text = re.sub(NAMES + r"|US-GAAP|XBRL|SEC|RTX 4050|i5-13420H|13th Gen|Apple M4|CC-BY-4.0", " ", text)
     allowed = set()

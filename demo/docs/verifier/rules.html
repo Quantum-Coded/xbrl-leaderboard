@@ -1,0 +1,187 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The rules &mdash; XBRL Leaderboard 0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=10f1778b"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Using the verifier" href="usage.html" />
+    <link rel="prev" title="Leaderboard tasks" href="../leaderboard/tasks.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            XBRL Leaderboard
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/setup.html">Setup</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Leaderboard</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../leaderboard/tasks.html">Leaderboard tasks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Verifier</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">The rules</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#g-grounding">G: grounding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#y-fiscal-period">Y: fiscal period</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#p-line-item">P: line item</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#combining-the-rules">Combining the rules</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Using the verifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="repair.html">Repair with Mellea</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Milestone 1 results</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contest</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contest/verifier_track.html">Verifier track (draft)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">XBRL Leaderboard</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">The rules</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/Quantum-Coded/xbrl-leaderboard/blob/main/docs/source/verifier/rules.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-rules">
+<h1>The rules<a class="headerlink" href="#the-rules" title="Link to this heading"></a></h1>
+<p>The verifier is plain Python: no language model makes any decision. Each rule returns <strong>PASS</strong>, <strong>FAIL</strong> with the
+exact mismatch, <strong>ABSTAIN</strong> (the cited facts cannot be resolved), or <strong>NO_RULE</strong> (the rule does not apply). As in
+FinVerify, a rule rejects an answer only on a <em>proven</em> violation.</p>
+<section id="g-grounding">
+<h2>G: grounding<a class="headerlink" href="#g-grounding" title="Link to this heading"></a></h2>
+<p>Every cited quote must occur on its cited page, the page must be one of the evidence pages supplied with the
+question (or the page with the fiscal year-end sentence), and the cited value must occur in the quote. Matching
+ignores PDF spacing, dashes and the symbols ™ ® ©. If a citation cannot be resolved, the verifier abstains and
+judges nothing else. For XBRL-tagged filings, the numbers in a quote are linked to XBRL facts with the same value.</p>
+</section>
+<section id="y-fiscal-period">
+<h2>Y: fiscal period<a class="headerlink" href="#y-fiscal-period" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Calendar.</strong> The fiscal year-end and the company’s own label for that year are read from the <em>full</em> filing, for
+example Ulta’s “fifty-two-week period (“fiscal year”) ended January 28, 2023” under “Fiscal 2022 Results”. When
+the company label (fiscal 2022) differs from the year the period ends in (2023), the question’s FY is mapped by
+the year-of-period-end convention (FY2023 = fiscal 2022), and the verifier checks that the company’s fiscal 2023
+appears only as an outlook.</p></li>
+<li><p><strong>Period of each cited fact.</strong> From the section heading above the quote in the full filing (“For the Fourth
+Quarter of Fiscal 2022”, “For the Full Year of Fiscal 2022”, “Fiscal 2023 Outlook”, “Year ended June 30, 2022”),
+from dates in the quote, or, in XBRL filings, from the linked fact’s start and end dates (3-month quarter vs
+6-month year-to-date). A balance “at the end of the fourth quarter” is the year-end balance. A quote that appears
+under two different headings has no proven period and is not rejected.</p></li>
+<li><p><strong>Checks.</strong> Cited facts must be from the requested period; an outlook is not an actual; a quarter figure is not a
+full-year figure; the period an answer claims for a fact must be the period the filing gives it; a “share of the
+year in Q4” answer needs both figures of the same item and is recomputed; an answer that relies on a label
+mapping must state it.</p></li>
+<li><p><strong>Abstentions.</strong> “Insufficient information” is accepted only if a requested period truly has no matching evidence
+on the supplied pages. An abstention that blames a period the filing <em>does</em> report under another label fails, and
+the message gives the mapping, quoted from the filing.</p></li>
+</ul>
+</section>
+<section id="p-line-item">
+<h2>P: line item<a class="headerlink" href="#p-line-item" title="Link to this heading"></a></h2>
+<p>The item an answer reports must be the item the question asks about, not a broader combined amount that only
+includes it. The lexicon is deliberately small: one item family (wages) and the combined amounts filings use for it
+(“payroll and benefits”, “compensation and benefits”, “salaries and benefits”, …). The rule fails an answer that</p>
+<ul class="simple">
+<li><p>states a wages-only result when the supplied page reports only a combined amount;</p></li>
+<li><p>relies on the combined amount without citing the passage that reports it;</p></li>
+<li><p>gives the opposite direction to the filing (“deleverage of store payroll and benefits” means the item rose as a
+percent of net sales);</p></li>
+<li><p>abstains although the page reports the item on its own.</p></li>
+</ul>
+<p>It accepts an answer that gives the result for the combined item and says so, and an abstention whose reason is
+the real line-item gap. More item families are added the same way.</p>
+</section>
+<section id="combining-the-rules">
+<h2>Combining the rules<a class="headerlink" href="#combining-the-rules" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">verifier.verify</span></code> runs G, then Y and P. G abstaining ends the check; any FAIL makes the verdict FAIL, and the
+feedback is every failing rule’s message; otherwise the verdict is PASS if a rule applied, else NO_RULE.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../leaderboard/tasks.html" class="btn btn-neutral float-left" title="Leaderboard tasks" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="usage.html" class="btn btn-neutral float-right" title="Using the verifier" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Dev Gaglani and Stavan Desai.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

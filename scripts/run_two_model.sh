@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Two-model end-to-end comparison (Prof. Liu, 3 Dec 2026): Qwen2.5-3B vs Qwen2.5-7B on all 484 scored
+# Two-model end-to-end comparison (Dr. Liu, 3 Dec 2026): Qwen2.5-3B vs Qwen2.5-7B on all 484 scored
 # FinCL items, No tools and Search, accuracy + latency + peak memory from the same run.
 # Plugged in only; pauses follow the laptop's GPU-safety rule.
 set -euo pipefail

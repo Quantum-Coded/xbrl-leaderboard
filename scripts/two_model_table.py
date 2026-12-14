@@ -1,4 +1,4 @@
-"""Two-model end-to-end comparison table (Prof. Liu, 3 Dec 2026): two models, the same FinCL items,
+"""Two-model end-to-end comparison table (Dr. Liu, 3 Dec 2026): two models, the same FinCL items,
 accuracy + latency + peak GPU memory, all from the same profiled run.
 
     python -I scripts/two_model_table.py [--a qwen2.5-3b] [--b qwen2.5-7b] [--machine rtx-4050-laptop-gpu]

@@ -71,7 +71,7 @@ All 28 runs (7 models × 4 conditions) agree item for item except Llama-3.1-8B's
 
 ## Search for the FinAI Evals Suite code (16 Nov 2026)
 
-Prof. Liu's guide links "FinAI Evals Suite" to arXiv 2602.19073 (*Evaluation and Benchmarking Suite for
+Dr. Liu's guide links "FinAI Evals Suite" to arXiv 2602.19073 (*Evaluation and Benchmarking Suite for
 Financial Large Language Models and Agents*). The paper does not use that name and gives no code
 repository; it links the leaderboard Space and `finllm-leaderboard.readthedocs.io`. We checked every
 public repository that could hold the suite's code, at the commits below, by searching all text files
@@ -90,5 +90,5 @@ for `fintagging`, `fincl`, `finni` and `xbrl`.
 - **Limits:** this covers public repositories only, as of the commits above. FinBen's README points to
   a `finlm_eval/` folder that is empty in the public repo, so a private or unreleased FinTagging task
   may exist. The FinTagging paper says its models were run with LM Evaluation Harness.
-- **Question for Prof. Liu:** is there a FinTagging task file for `lm-eval` (FinBen) that we should use
+- **Question for Dr. Liu:** is there a FinTagging task file for `lm-eval` (FinBen) that we should use
   instead of `evaluate_NEN.ipynb`?

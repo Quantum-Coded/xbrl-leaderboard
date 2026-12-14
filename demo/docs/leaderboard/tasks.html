@@ -1,0 +1,153 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard tasks &mdash; XBRL Leaderboard 0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=10f1778b"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="The rules" href="../verifier/rules.html" />
+    <link rel="prev" title="Setup" href="../intro/setup.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            XBRL Leaderboard
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/setup.html">Setup</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Leaderboard</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Leaderboard tasks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#tagging-fintagging-concept-linking">Tagging (FinTagging, concept linking)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calculation-xbrl-agent">Calculation (XBRL-Agent)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#checker-test">Checker test</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Verifier</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../verifier/rules.html">The rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verifier/usage.html">Using the verifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verifier/repair.html">Repair with Mellea</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../verifier/results.html">Milestone 1 results</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contest</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contest/verifier_track.html">Verifier track (draft)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">XBRL Leaderboard</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Leaderboard tasks</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/Quantum-Coded/xbrl-leaderboard/blob/main/docs/source/leaderboard/tasks.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="leaderboard-tasks">
+<h1>Leaderboard tasks<a class="headerlink" href="#leaderboard-tasks" title="Link to this heading"></a></h1>
+<section id="tagging-fintagging-concept-linking">
+<h2>Tagging (FinTagging, concept linking)<a class="headerlink" href="#tagging-fintagging-concept-linking" title="Link to this heading"></a></h2>
+<p>484 numbers from real filings (the public FinCL subset of FinTagging, de-duplicated), each with its correct US-GAAP
+concept out of 17,388. Each model answers in four settings: no tools; BM25 tag search (top 100 candidates); tag
+search over numeric concepts only; and tag search with the item’s type (an oracle hint, labelled as such). Scored by
+exact match with 95% bootstrap intervals; cost is time per item and peak memory on two laptops.</p>
+</section>
+<section id="calculation-xbrl-agent">
+<h2>Calculation (XBRL-Agent)<a class="headerlink" href="#calculation-xbrl-agent" title="Link to this heading"></a></h2>
+<p>1,000 financial-formula questions, answered once from memory and once with a formula lookup and a calculator.</p>
+</section>
+<section id="checker-test">
+<h2>Checker test<a class="headerlink" href="#checker-test" title="Link to this heading"></a></h2>
+<p>Can a small model with an explicit type rule catch a frontier model’s tagging errors? On GPT-4o’s tags, Mistral-7B
+with a type rule caught 52% of the errors with 4% false alarms. The verifier (next section) extends this idea from
+tags to answers.</p>
+<p>All numbers, saved model answers and commands are in the repository; the results page reads them from
+<code class="docutils literal notranslate"><span class="pre">demo/data.js</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../intro/setup.html" class="btn btn-neutral float-left" title="Setup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../verifier/rules.html" class="btn btn-neutral float-right" title="The rules" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Dev Gaglani and Stavan Desai.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

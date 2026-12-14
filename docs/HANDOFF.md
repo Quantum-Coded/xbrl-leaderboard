@@ -36,7 +36,7 @@ Dev finished the Windows work and also did the tasks that did not need a Mac:
   - `LICENSE` (MIT, code only);
   - the revised `proposal/proposal.pdf` (the old version is in `proposal/archive/`);
   - `docs/FINOS_ISSUE_DRAFT.md`.
-- **Email:** the Reply-all with the page link and proposal v6 was sent on 25 Nov. Wait for Prof. Liu's answer before opening the FINOS issue or starting the second task.
+- **Email:** the Reply-all with the page link and proposal v6 was sent on 25 Nov. Wait for Dr. Liu's answer before opening the FINOS issue or starting the second task.
 
 Your branch rules are unchanged. Work on `stavan/next`, put Mac results under `results/mac/m4/`, never
 push to `master` alone, and add no AI attribution in commits.
@@ -131,11 +131,11 @@ model, about 1–2 hours in all.
 
 ## Step 5: before the email (with Dev)
 
-- Agree that the link can go to Prof. Liu (HOSTING.md: "no link goes to Prof. Liu until both of us
+- Agree that the link can go to Dr. Liu (HOSTING.md: "no link goes to Dr. Liu until both of us
   agree").
 - Dev sends the Reply-all with the proposal attached. You stay copied.
 - Do **not** open the FINOS issue yet (`docs/FINOS_ISSUE_DRAFT.md`). It waits for the weekly meeting and
-  Prof. Liu's answer about which repository and Space are live.
+  Dr. Liu's answer about which repository and Space are live.
 
 ## Step 6: merge
 

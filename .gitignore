@@ -20,6 +20,7 @@ report/*.aux
 report/*.log
 report/*.out
 .venv-train/
+.venv-mellea/
 models/
 report/*.pdf
 report/*.aux
@@ -34,3 +35,13 @@ docs/references/
 
 # FinanceBench-derived answers and checks (CC-BY-NC) stay local
 results/financebench_check/
+
+# built documentation
+docs/build/
+
+# milestone 1: unpublished inputs and FinanceBench-derived model outputs stay local
+period_rule/out/
+period_rule/astra*.json
+period_rule/common_prompt.local.txt
+results/logs/fb_*.log
+proposal/email_draft*.md

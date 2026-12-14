@@ -1,0 +1,503 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milestone 1 results &mdash; XBRL Leaderboard 0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=10f1778b"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Verifier track (draft)" href="../contest/verifier_track.html" />
+    <link rel="prev" title="Repair with Mellea" href="repair.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            XBRL Leaderboard
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/setup.html">Setup</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Leaderboard</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../leaderboard/tasks.html">Leaderboard tasks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Verifier</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="rules.html">The rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Using the verifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="repair.html">Repair with Mellea</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Milestone 1 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#verdicts-on-the-test-set">Verdicts on the test set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#repair-generic-vs-rule-feedback">Repair: generic vs rule feedback</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contest</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contest/verifier_track.html">Verifier track (draft)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">XBRL Leaderboard</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Milestone 1 results</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/Quantum-Coded/xbrl-leaderboard/blob/main/docs/source/verifier/results.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="milestone-1-results">
+<h1>Milestone 1 results<a class="headerlink" href="#milestone-1-results" title="Link to this heading"></a></h1>
+<p>The test set holds saved FinanceBench answers in three groups: answers graded correct (false-alarm checks), known
+errors, and answers that report insufficient evidence. Every answer was saved before the verifier was run; none was
+written for this test. Sources: GPT-6.3 Astra (Dr. Liu’s 150-question run), our GPT-5.6 and Claude Opus 5.5 runs,
+small models from round 1 (XBRL fact ids), and the FinanceBench reference answer itself.</p>
+<p>Reproduce: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">period_rule/run_testset.py</span></code>, then
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">period_rule/repair_text.py</span> <span class="pre">qwen3:8b</span> <span class="pre">00601,00603,00605,00606</span> <span class="pre">milestone1_repair_runs.jsonl</span></code> (and
+<code class="docutils literal notranslate"><span class="pre">llama3.1:8b</span></code>), then <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">period_rule/make_tables.py</span></code>.</p>
+<p>No false alarm: of the 132 answers graded correct in Dr. Liu’s 150-question review, the verifier failed 0; it passed 3, abstained on 3 (citations our PDF text extraction could not recover) and found no applicable rule for 126.</p>
+<section id="verdicts-on-the-test-set">
+<h2>Verdicts on the test set<a class="headerlink" href="#verdicts-on-the-test-set" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 4.5%" />
+<col style="width: 10.7%" />
+<col style="width: 10.7%" />
+<col style="width: 10.7%" />
+<col style="width: 19.6%" />
+<col style="width: 7.1%" />
+<col style="width: 5.4%" />
+<col style="width: 31.2%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Id</p></th>
+<th class="head"><p>Question</p></th>
+<th class="head"><p>Answer by</p></th>
+<th class="head"><p>Kind</p></th>
+<th class="head"><p>Cited evidence</p></th>
+<th class="head"><p>Verdict</p></th>
+<th class="head"><p>Rule</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A01</p></td>
+<td><p>J&amp;J 01487: net earnings % of sales, Q2</p></td>
+<td><p>GPT-6.3 Astra</p></td>
+<td><p>correct</p></td>
+<td><p>p9: Net earnings 5,144 $ 20.1 | p9: 4,814 $ 20.0</p></td>
+<td><p><strong>PASS</strong></p></td>
+<td><p>Y</p></td>
+<td><p>All cited facts have the requested period (Q2 FY2022 = 2022-04-04..2022-07-03 (quarter, 3 months); Q2 FY2023 = 2023-04-03..2023-07-02 (quarter, 3 months)).</p></td>
+</tr>
+<tr class="row-odd"><td><p>A02</p></td>
+<td><p>Pfizer 00724: region with biggest Q2 revenue drop</p></td>
+<td><p>GPT-6.3 Astra</p></td>
+<td><p>correct</p></td>
+<td><p>p37: United States $ 6,185 $ 11,222 (45) | p37: Developed Europe 2,415 5,480 (56) | p37: Developed Rest of World 1,305 5,034 (74) | p37: Em…</p></td>
+<td><p><strong>PASS</strong></p></td>
+<td><p>Y</p></td>
+<td><p>All cited facts have the requested period (Q2 FY2022 = 2022-04-04..2022-07-03 (quarter, 3 months); Q2 FY2023 = 2023-04-03..2023-07-02 (quarter, 3 months)).</p></td>
+</tr>
+<tr class="row-even"><td><p>A03</p></td>
+<td><p>Best Buy 01077: acquisitions FY2021-23</p></td>
+<td><p>GPT-6.3 Astra</p></td>
+<td><p>correct</p></td>
+<td><p>p50: care-at-home technology platform, on November 2, 2021, for net cash consideratio | p50: company, on November 4, 2021, for net cash con…</p></td>
+<td><p><strong>PASS</strong></p></td>
+<td><p>Y</p></td>
+<td><p>Cited facts have the intended period.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A04</p></td>
+<td><p>AES 01319: restructuring costs FY2022</p></td>
+<td><p>GPT-6.3 Astra</p></td>
+<td><p>correct</p></td>
+<td><p>p131: Consolidated Statements of Operations Years ended December 31, 2022, 2021, and 2</p></td>
+<td><p><strong>PASS</strong></p></td>
+<td><p>Y</p></td>
+<td><p>Cited facts have the intended period.</p></td>
+</tr>
+<tr class="row-even"><td><p>A05</p></td>
+<td><p>Netflix 04458: EBITDA margin FY2015</p></td>
+<td><p>GPT-6.3 Astra</p></td>
+<td><p>correct</p></td>
+<td><p>p39: Operating income 305,826 | p41: Depreciation and amortization of property, equipment and intangibles 62,283 | p39: Revenues $ 6,779,511</p></td>
+<td><p><strong>PASS</strong></p></td>
+<td><p>Y</p></td>
+<td><p>Cited facts have the intended period.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A06</p></td>
+<td><p>J&amp;J 01487: net earnings % of sales, Q2</p></td>
+<td><p>Llama-3.1-8B</p></td>
+<td><p>correct</p></td>
+<td><p>F209, F332, F211, F334</p></td>
+<td><p><strong>PASS</strong></p></td>
+<td><p>Y</p></td>
+<td><p>All cited facts have the requested period (Q2 FY2022 = 2022-04-04..2022-07-03 (quarter, 3 months); Q2 FY2023 = 2023-04-03..2023-07-02 (quarter, 3 months)).</p></td>
+</tr>
+<tr class="row-even"><td><p>E01</p></td>
+<td><p>J&amp;J 01487: net earnings % of sales, Q2</p></td>
+<td><p>Qwen2.5-7B</p></td>
+<td><p>known error</p></td>
+<td><p>F254, F257, F332, F334</p></td>
+<td><p><strong>FAIL</strong></p></td>
+<td><p>Y</p></td>
+<td><p>You cited F254 (OtherComprehensiveIncomeLossNetOfTax), period 2022-01-03..2022-07-03, which is a year-to-date (6 months). The question asks for Q2 FY2022 = 2022-04-04..2022-07-03 (quarter, 3 months); Q2 FY2023 = 2023-04-03..2023-07-02 (quarter, 3 months). Cite facts with exactly that start and end…</p></td>
+</tr>
+<tr class="row-odd"><td><p>E02</p></td>
+<td><p>J&amp;J 01487: net earnings % of sales, Q2</p></td>
+<td><p>Mistral-7B</p></td>
+<td><p>known error</p></td>
+<td><p>F254, F256, F331, F333</p></td>
+<td><p><strong>FAIL</strong></p></td>
+<td><p>Y</p></td>
+<td><p>You cited F254 (OtherComprehensiveIncomeLossNetOfTax), period 2022-01-03..2022-07-03, which is a year-to-date (6 months). You cited F256 (OtherComprehensiveIncomeLossNetOfTax), period 2023-01-02..2023-07-02, which is a year-to-date (6 months). You cited F331 (RevenueFromContractWithCustomerExcludin…</p></td>
+</tr>
+<tr class="row-even"><td><p>E03</p></td>
+<td><p>Pfizer 00724: region with biggest Q2 revenue drop</p></td>
+<td><p>Llama-3.1-8B</p></td>
+<td><p>known error</p></td>
+<td><p>P1549, P1548, P1553, P1552, P1557, P1556, P1561, P1560</p></td>
+<td><p><strong>FAIL</strong></p></td>
+<td><p>Y</p></td>
+<td><p>You cited P1549 (Revenues [StatementGeographicalAxis=DevelopedEuropeMember]), period 2023-01-01..2023-07-02, which is a year-to-date (6 months). You cited P1553 (Revenues [StatementGeographicalAxis=DevelopedRestOfWorldMember]), period 2023-01-01..2023-07-02, which is a year-to-date (6 months). You…</p></td>
+</tr>
+<tr class="row-odd"><td><p>E04</p></td>
+<td><p>Ulta 00601: SG&amp;A % of sales drivers, FY2023</p></td>
+<td><p>GPT-6.3 Astra</p></td>
+<td><p>known error</p></td>
+<td><p>p1: For the Full Year of Fiscal 2022 | p1: primarily due to lower marketing expenses and leverage of incentive compensation</p></td>
+<td><p><strong>FAIL</strong></p></td>
+<td><p>Y</p></td>
+<td><p>You reported insufficient_information, but the period you call missing is in the filing under a different label. The filing’s fiscal 2022 is the fifty-two-week period ended January 28, 2023 (page 0: “(NASDAQ: ULTA) today announced financial results for the thirteen-week period (“fourth quarter”) an…</p></td>
+</tr>
+<tr class="row-even"><td><p>E05</p></td>
+<td><p>Ulta 00603: inventory increase drivers, FY2023</p></td>
+<td><p>GPT-6.3 Astra</p></td>
+<td><p>known error</p></td>
+<td><p>p2: The $104.2 million increase was primarily due to the opening of 47 new stores si | p2: Merchandise inventories, net at the end of the f…</p></td>
+<td><p><strong>FAIL</strong></p></td>
+<td><p>Y</p></td>
+<td><p>You reported insufficient_information, but the period you call missing is in the filing under a different label. The filing’s fiscal 2022 is the fifty-two-week period ended January 28, 2023 (page 0: “(NASDAQ: ULTA) today announced financial results for the thirteen-week period (“fourth quarter”) an…</p></td>
+</tr>
+<tr class="row-odd"><td><p>E06</p></td>
+<td><p>Ulta 00605: share of FY2023 buybacks in Q4</p></td>
+<td><p>GPT-6.3 Astra</p></td>
+<td><p>known error</p></td>
+<td><p>p2: During the fourth quarter of fiscal 2022, the Company repurchased 722,457 shares | p2: During fiscal 2022, the Company repurchased 2.2…</p></td>
+<td><p><strong>FAIL</strong></p></td>
+<td><p>Y</p></td>
+<td><p>You reported insufficient_information, but the period you call missing is in the filing under a different label. The filing’s fiscal 2022 is the fifty-two-week period ended January 28, 2023 (page 0: “(NASDAQ: ULTA) today announced financial results for the thirteen-week period (“fourth quarter”) an…</p></td>
+</tr>
+<tr class="row-even"><td><p>E07</p></td>
+<td><p>Ulta 00603: inventory increase drivers, FY2023</p></td>
+<td><p>GPT-5.6</p></td>
+<td><p>known error</p></td>
+<td><p>(no quote)</p></td>
+<td><p><strong>FAIL</strong></p></td>
+<td><p>Y</p></td>
+<td><p>You reported insufficient_information, but the period you call missing is in the filing under a different label. The filing’s fiscal 2022 is the fifty-two-week period ended January 28, 2023 (page 0: “(NASDAQ: ULTA) today announced financial results for the thirteen-week period (“fourth quarter”) an…</p></td>
+</tr>
+<tr class="row-odd"><td><p>E08</p></td>
+<td><p>Ulta 00606: wages % of net sales, FY2023</p></td>
+<td><p>GPT-5.6</p></td>
+<td><p>known error</p></td>
+<td><p>(no quote)</p></td>
+<td><p><strong>FAIL</strong></p></td>
+<td><p>Y</p></td>
+<td><p>You reported insufficient_information, but the period you call missing is in the filing under a different label. The filing’s fiscal 2022 is the fifty-two-week period ended January 28, 2023 (page 0: “(NASDAQ: ULTA) today announced financial results for the thirteen-week period (“fourth quarter”) an…</p></td>
+</tr>
+<tr class="row-even"><td><p>E09</p></td>
+<td><p>Ulta 00606: wages % of net sales, FY2023</p></td>
+<td><p>FinanceBench reference</p></td>
+<td><p>known error</p></td>
+<td><p>(no quote)</p></td>
+<td><p><strong>FAIL</strong></p></td>
+<td><p>P</p></td>
+<td><p>The question asks about wages alone, but page 1 reports “store payroll and benefits” as one item (”…overhead due to strategic investments and deleverage of store payroll and benefits due to wage investments.”); wages are not reported separately. Do not state a wages-only result: give the result f…</p></td>
+</tr>
+<tr class="row-odd"><td><p>I01</p></td>
+<td><p>Amcor 01079: acquisitions FY2021-23</p></td>
+<td><p>GPT-6.3 Astra</p></td>
+<td><p>insufficient evidence</p></td>
+<td><p>p63: On August 1, 2022, the Company completed the acquisition of 100% equity interest | p63: On March 17, 2023, the Company completed the a…</p></td>
+<td><p><strong>PASS</strong></p></td>
+<td><p>Y</p></td>
+<td><p>Partial answer accepted: no matching evidence for FY2022, FY2021 in the supplied pages, so abstaining on those years is correct.</p></td>
+</tr>
+<tr class="row-even"><td><p>I02</p></td>
+<td><p>Ulta 00606: wages % of net sales, FY2023</p></td>
+<td><p>GPT-6.3 Astra</p></td>
+<td><p>insufficient evidence</p></td>
+<td><p>p1: For the Full Year of Fiscal 2022 | p1: deleverage of store payroll and benefits due to wage investments.</p></td>
+<td><p><strong>FAIL</strong></p></td>
+<td><p>Y</p></td>
+<td><p>You reported insufficient_information, but the period you call missing is in the filing under a different label. The filing’s fiscal 2022 is the fifty-two-week period ended January 28, 2023 (page 0: “(NASDAQ: ULTA) today announced financial results for the thirteen-week period (“fourth quarter”) an…</p></td>
+</tr>
+<tr class="row-odd"><td><p>I03</p></td>
+<td><p>Ulta 00606: wages % of net sales, FY2023</p></td>
+<td><p>Claude Opus 5.5</p></td>
+<td><p>insufficient evidence</p></td>
+<td><p>p1: deleverage of store payroll and benefits due to wage investments</p></td>
+<td><p><strong>PASS</strong></p></td>
+<td><p>P</p></td>
+<td><p>The answer states the result for “store payroll and benefits” and says it is not wages alone.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="repair-generic-vs-rule-feedback">
+<h2>Repair: generic vs rule feedback<a class="headerlink" href="#repair-generic-vs-rule-feedback" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 8.5%" />
+<col style="width: 10.6%" />
+<col style="width: 8.5%" />
+<col style="width: 19.1%" />
+<col style="width: 27.7%" />
+<col style="width: 8.5%" />
+<col style="width: 8.5%" />
+<col style="width: 8.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>Model</p></th>
+<th class="head"><p>Feedback</p></th>
+<th class="head"><p>Verifier on each attempt</p></th>
+<th class="head"><p>Final answer</p></th>
+<th class="head"><p>Agrees with reference</p></th>
+<th class="head"><p>Supported by filing</p></th>
+<th class="head"><p>Right passage cited</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ulta 00601</p></td>
+<td><p>qwen3:8b</p></td>
+<td><p>generic</p></td>
+<td><p>FAIL → FAIL → FAIL</p></td>
+<td><p>insufficient_information: -</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ulta 00601</p></td>
+<td><p>qwen3:8b</p></td>
+<td><p>rule</p></td>
+<td><p>FAIL → FAIL → FAIL</p></td>
+<td><p>answered: 23.5%</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Ulta 00603</p></td>
+<td><p>qwen3:8b</p></td>
+<td><p>generic</p></td>
+<td><p>FAIL → FAIL → FAIL</p></td>
+<td><p>insufficient_information: -</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ulta 00603</p></td>
+<td><p>qwen3:8b</p></td>
+<td><p>rule</p></td>
+<td><p>FAIL → FAIL → FAIL</p></td>
+<td><p>answered: The increase in merchandise inventories at the end of FY2023 is drive…</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p>Ulta 00605</p></td>
+<td><p>qwen3:8b</p></td>
+<td><p>generic</p></td>
+<td><p>FAIL → FAIL → FAIL</p></td>
+<td><p>insufficient_information: -</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ulta 00605</p></td>
+<td><p>qwen3:8b</p></td>
+<td><p>rule</p></td>
+<td><p>FAIL → PASS</p></td>
+<td><p>answered: 36.5</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Ulta 00606</p></td>
+<td><p>qwen3:8b</p></td>
+<td><p>generic</p></td>
+<td><p>FAIL → FAIL → FAIL</p></td>
+<td><p>insufficient_information: -</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ulta 00606</p></td>
+<td><p>qwen3:8b</p></td>
+<td><p>rule</p></td>
+<td><p>ABSTAIN → PASS</p></td>
+<td><p>insufficient_information: -</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Ulta 00601</p></td>
+<td><p>llama3.1:8b</p></td>
+<td><p>generic</p></td>
+<td><p>FAIL → FAIL → ABSTAIN</p></td>
+<td><p>insufficient_information: -</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ulta 00601</p></td>
+<td><p>llama3.1:8b</p></td>
+<td><p>rule</p></td>
+<td><p>FAIL → ABSTAIN → ABSTAIN</p></td>
+<td><p>insufficient_information: -</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p>Ulta 00603</p></td>
+<td><p>llama3.1:8b</p></td>
+<td><p>generic</p></td>
+<td><p>FAIL → FAIL → FAIL</p></td>
+<td><p>insufficient_information: -</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ulta 00603</p></td>
+<td><p>llama3.1:8b</p></td>
+<td><p>rule</p></td>
+<td><p>FAIL → FAIL → FAIL</p></td>
+<td><p>answered: If FY2023 means the year ended January 28, 2023, then the increase in…</p></td>
+<td><p>yes</p></td>
+<td><p>yes</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-even"><td><p>Ulta 00605</p></td>
+<td><p>llama3.1:8b</p></td>
+<td><p>generic</p></td>
+<td><p>FAIL → FAIL → FAIL</p></td>
+<td><p>insufficient_information: -</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ulta 00605</p></td>
+<td><p>llama3.1:8b</p></td>
+<td><p>rule</p></td>
+<td><p>FAIL → FAIL → FAIL</p></td>
+<td><p>answered: 0%</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Ulta 00606</p></td>
+<td><p>llama3.1:8b</p></td>
+<td><p>generic</p></td>
+<td><p>FAIL → FAIL → ABSTAIN</p></td>
+<td><p>insufficient_information: -</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ulta 00606</p></td>
+<td><p>llama3.1:8b</p></td>
+<td><p>rule</p></td>
+<td><p>FAIL → FAIL → FAIL</p></td>
+<td><p>answered: decrease</p></td>
+<td><p>no</p></td>
+<td><p>no</p></td>
+<td><p>yes</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="repair.html" class="btn btn-neutral float-left" title="Repair with Mellea" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../contest/verifier_track.html" class="btn btn-neutral float-right" title="Verifier track (draft)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Dev Gaglani and Stavan Desai.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

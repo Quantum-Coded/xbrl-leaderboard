@@ -83,6 +83,6 @@ Then open http://localhost:8765.
 - [XBRL-Agent](https://github.com/KirkHan0920/XBRL-Agent) (the calculation task)
 - *Small Language Models are the Future of Agentic AI* ([arXiv 2506.02153](https://arxiv.org/abs/2506.02153)) (the motivation)
 
-The work is supervised by Prof. Xiao-Yang Liu. It is by Dev Gaglani and Stavan Desai.
+The work is supervised by Dr. Xiao-Yang Liu. It is by Dev Gaglani and Stavan Desai.
 
 **Licence.** The code is under the [MIT licence](LICENSE). Data keeps its sources' licences.

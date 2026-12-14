@@ -1,6 +1,6 @@
 # Financial reporting evaluation (XBRL / SEC filings / accounting): v1 plan
 
-*Prepared 2026-10-29 by Dev Gaglani and Stavan Desai, in response to Prof. Xiao-Yang Liu's request:
+*Prepared 2026-10-29 by Dev Gaglani and Stavan Desai, in response to Dr. Xiao-Yang Liu's request:
 "review these resources and propose a manageable first version, covering task categories, datasets,
 evaluation methods, and webpage structure … account for overlapping questions and distinguish
 published scores from results reproduced under a common setup."*
@@ -154,7 +154,7 @@ the harness. Optionally linked from or mirrored into the FINOS Open Financial LL
 - Judge reliability on free-text tasks; mitigated by human audits.
 - Overlapping filings creating hidden leakage; mitigated by filing-level dedup.
 
-## 10. Open questions for Prof. Liu
+## 10. Open questions for Dr. Liu
 
 1. Is the 4-category v1 (+ FinAuditing in v1.5) the right first scope?
 2. Can we get GPU or API access for long-context and closed models?

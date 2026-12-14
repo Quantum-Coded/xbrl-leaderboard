@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestone 1 · XBRL Leaderboard</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.asks .card{padding:20px}
+.asks .k{font:700 12px/1 "D-DIN",Arial,sans-serif;letter-spacing:1.17px;text-transform:uppercase;color:var(--muted)}
+.asks p{margin:10px 0 0}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rules .card{padding:20px}
+.rules .l{font:700 48px/1 "D-DIN-Bold","Arial Narrow",Arial,sans-serif}
+.rules h3{margin:10px 0 8px}
+.rules p{margin:0;color:var(--muted);font-size:14px}
+.stats4{grid-template-columns:repeat(4,1fr)}
+details.reason summary{cursor:pointer;list-style:none}
+details.reason summary::-webkit-details-marker{display:none}
+details.reason[open] summary{margin-bottom:6px}
+.arrow{white-space:nowrap}
+ul.plain{margin:0;padding-left:18px}ul.plain li{margin:6px 0}
+pre.cmd{background:#000;border:1px solid var(--line);border-radius:4px;padding:12px 14px;overflow-x:auto;font-size:13px}
+@media (max-width:960px){.asks,.rules,.stats4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.asks,.rules,.stats4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><span>XBRL Leaderboard</span><span><a href="./">Leaderboard</a><a href="milestone1.html" aria-current="page">Milestone 1</a><a href="docs/index.html">Docs</a><a href="https://github.com/Quantum-Coded/xbrl-leaderboard">Code</a></span></nav>
+
+  <div class="hero">
+    <p class="eyebrow">Small verifiers for financial rules · 14 December 2026</p>
+    <h1>Milestone 1</h1>
+    <p class="lede">A deterministic verifier checks saved FinanceBench answers against the filing for the right fiscal
+      period and the right line item, and its messages are used as feedback to repair failed answers with a small local
+      model in Mellea. Work by Dev Gaglani and Stavan Desai, supervised by Dr. Xiao-Yang Liu (FinAI Lab).</p>
+  </div>
+
+  <div class="stats stats4" id="stats"></div>
+
+  <h2>What was asked</h2>
+  <div class="asks">
+    <div class="card"><div class="k">1 · Test set</div><p>A small set of saved FinanceBench answers covering correct
+      answers, known errors and cases with insufficient evidence.</p><p class="dim" id="ask1"></p></div>
+    <div class="card"><div class="k">2 · Rules</div><p>Keep the fiscal-period check and add one accounting line-item
+      check: wages vs. combined payroll and benefits.</p><p class="dim">Rule Y kept; rule P added (below).</p></div>
+    <div class="card"><div class="k">3 · Repair in Mellea</div><p>Generic retry vs. rule-specific feedback, with the
+      same evidence and retry budget.</p><p class="dim" id="ask3"></p></div>
+  </div>
+
+  <h2>The verifier</h2>
+  <p class="lede">Plain Python: no language model makes any decision. Each rule returns PASS, FAIL with the exact
+    mismatch, ABSTAIN (the cited facts cannot be resolved) or NO_RULE (the rule does not apply). As in FinVerify
+    <a href="#refs">[2]</a>, a rule rejects an answer only on a proven violation.</p>
+  <div class="rules">
+    <div class="card"><div class="l">G</div><h3>Grounding</h3><p>Each cited quote is on its cited page, that page
+      was supplied with the question, and the cited value is in the quote. Otherwise the verifier abstains.</p></div>
+    <div class="card"><div class="l">Y</div><h3>Fiscal period</h3><p>The year-end and the company's own label are
+      read from the full filing (Ulta's fiscal 2022 ended January 28, 2023 = FY2023). Cited facts must have the
+      requested period: quarter vs. year-to-date vs. year, actual vs. outlook. An abstention that blames a period the
+      filing reports under another label fails.</p></div>
+    <div class="card"><div class="l">P</div><h3>Line item (new)</h3><p>The item reported must be the item asked, not
+      a combined amount that only includes it (wages vs. "store payroll and benefits"), the combined passage must be
+      cited, and the direction must match the filing ("deleverage" = rose as a percent of net sales).</p></div>
+  </div>
+
+  <h2>Table 1 · Verdicts on saved answers</h2>
+  <p class="lede">Every answer was saved before the verifier was run. Click a reason to read the verifier's full
+    message. Known errors E01–E03 cite XBRL fact ids; the others cite page text.</p>
+  <div class="card"><table class="items"><thead><tr><th>Id</th><th>Question</th><th>Answer by</th><th>Kind</th>
+    <th>Cited evidence</th><th>Verdict</th><th>Rule</th><th>Reason</th></tr></thead><tbody id="t1"></tbody></table>
+    <div class="note" id="t1note"></div></div>
+
+  <h2>Table 2 · Repair: generic vs. rule feedback</h2>
+  <p class="lede">The small model gets the same instructions the frontier model got, the same supplied pages, the
+    saved Astra answer that failed, and feedback; Mellea MultiTurnStrategy, retry budget 3, temperature 0, seed 0.
+    The two arms differ only in the feedback text: generic ("The previous answer did not pass verification. Try
+    again.") or the verifier's message. The final answer is scored against the filing and against the reference
+    answer separately.</p>
+  <div class="card"><table class="items"><thead><tr><th>Question</th><th>Model</th><th>Feedback</th>
+    <th>Verifier on each attempt</th><th>Final answer</th><th>Answer supported by filing</th><th>Right passages cited</th>
+    <th>Both correct</th><th>Agrees with reference</th></tr></thead><tbody id="t2"></tbody></table>
+    <div class="note" id="t2note"></div></div>
+
+  <h2>What this shows</h2>
+  <ul class="plain lede" id="shows"></ul>
+
+  <h2>Limits</h2>
+  <ul class="plain lede">
+    <li>The rules were written and adjusted on these Ulta, J&amp;J and Pfizer questions, so Table 1 shows that they work as
+      intended, not how they generalize. The cleaner test is the answers graded correct in Dr. Liu's review (first
+      number above).</li>
+    <li>The line-item lexicon covers one item family (wages). One run per arm at temperature 0, two small models,
+      four questions.</li>
+    <li>The fiscal-year mapping check is keyword-based: it accepted one abstention (Qwen3-8B, Ulta 00606) whose
+      explanation quotes the year-end date while denying the mapping. That acceptance is not counted as a correct
+      repair.</li>
+    <li>FinanceBench is CC BY-NC 4.0, so questions are referred to by id and topic here; quotes are from the
+      companies' SEC filings.</li>
+  </ul>
+
+  <h2>Reproduce</h2>
+  <pre class="cmd">python period_rule/run_testset.py                     # Table 1
+python period_rule/repair_text.py qwen3:8b    00601,00603,00605,00606 milestone1_repair_runs.jsonl
+python period_rule/repair_text.py llama3.1:8b 00601,00603,00605,00606 milestone1_repair_runs.jsonl
+python period_rule/make_tables.py                     # Table 2 and this page's data
+python -m pytest period_rule/tests -q                 # unit tests</pre>
+  <p><a class="btn" href="docs/index.html">Documentation</a>&nbsp;&nbsp;<a class="btn" href="https://github.com/Quantum-Coded/xbrl-leaderboard/tree/master/period_rule">Verifier code</a></p>
+
+  <h2 id="refs">References</h2>
+  <ol class="refs">
+    <li>[1] P. Islam et al. FinanceBench: A New Benchmark for Financial Question Answering. <a href="https://arxiv.org/abs/2311.11944">arXiv:2311.11944</a>.</li>
+    <li>[2] M. Guan, Q. Chen, G. Meng and X.-Y. Liu. FinVerify: A Verification Framework for Financial Agents. <a href="https://arxiv.org/abs/2611.20423">arXiv:2611.20423</a>.</li>
+    <li>[3] Mellea. Write custom verifiers. <a href="https://docs.mellea.ai/how-to/write-custom-verifiers">docs.mellea.ai</a>.</li>
+    <li>[4] XBRL International. Dates in XBRL. <a href="https://www.xbrl.org/dates-in-xbrl/">xbrl.org/dates-in-xbrl</a>.</li>
+  </ol>
+  <footer>Code under the MIT licence; data keeps its sources' licences.</footer>
+</div>
+
+<script src="verifier.js"></script>
+<script>
+const V = window.VERIFIER_DATA, S = V.summary;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pill = v => `<span class="verdict v-${v}">${v.replace('_', ' ')}</span>`;
+const yn = b => b ? '<span class="yes">yes</span>' : '<span class="no">no</span>';
+const first = s => { const m = /(?<!\.)\.\s+(?=[A-Z"(])/.exec(s); return m ? s.slice(0, m.index + 1) : s; };
+
+document.getElementById('stats').innerHTML = [
+  [`${S.right}/${S.n}`, 'saved answers given the expected verdict'],
+  [`${S.fa_fail}/${S.fa_n}`, "answers graded correct in Dr. Liu's 150-question review rejected by the verifier"],
+  [`${S.rule_answered}/${S.runs} vs ${S.gen_answered}/${S.runs}`, 'repairs that end in an answer, rule vs. generic feedback'],
+  [`${S.rule_full} vs ${S.gen_full}`, 'repairs with the answer and its citations both correct, rule vs. generic'],
+].map(([n, t]) => `<div class="card stat"><div class="n">${n}</div><p>${t}</p></div>`).join('');
+const K = S.kinds;
+document.getElementById('ask1').textContent =
+  `${S.n} saved answers: ${K['correct']} correct, ${K['known error']} known errors, ${K['insufficient evidence']} insufficient evidence.`;
+document.getElementById('ask3').textContent =
+  `${S.runs * 2} runs: 4 Ulta questions × 2 small models × 2 kinds of feedback.`;
+
+document.getElementById('t1').innerHTML = V.testset.map(r => `<tr><td>${r.id}</td>
+  <td class="q">${esc(r.company)} ${r.qid}<div class="dim">${esc(r.topic)}</div></td><td>${esc(r.source)}</td>
+  <td>${esc(r.kind)}<div class="dim">${esc(r.prior)}</div></td><td class="q">${esc(r.cited)}</td>
+  <td>${pill(r.verdict)}${r.verdict === r.expected ? '' : '<div class="dim">expected ' + r.expected + '</div>'}</td>
+  <td>${esc(r.rule)}</td>
+  <td class="q"><details class="reason"><summary>${esc(first(r.reason))}</summary><span class="dim">${esc(r.reason)}</span></details></td></tr>`).join('');
+document.getElementById('t1note').textContent =
+  `Expected verdict: PASS for correct answers, FAIL for known errors; for the insufficient-evidence cases PASS when the ` +
+  `evidence is really missing or the answer states the line-item gap, FAIL when the abstention blames a period the ` +
+  `filing reports. Verdicts matched in ${S.right} of ${S.n}.`;
+
+document.getElementById('t2').innerHTML = V.repairs.map(r => `<tr>
+  <td>Ulta ${r.qid}</td><td>${esc(r.model)}</td><td>${r.arm}</td>
+  <td class="arrow">${r.verdicts.map(pill).join(' → ')}</td>
+  <td class="q">${esc(r.final_status.replace('_', ' '))}${r.answer ? ': ' + esc(r.answer) : ''}</td>
+  <td>${yn(r.filing_ok)}</td><td>${yn(r.facts_ok)}</td><td>${yn(r.filing_ok && r.facts_ok)}</td><td>${yn(r.ref_ok)}</td></tr>`).join('');
+document.getElementById('t2note').textContent =
+  `"Right passages cited": the passage that holds the answer is cited and no outlook (guidance) passage is cited as ` +
+  `evidence. An abstention is never counted as supported or as agreeing with the reference. The verifier accepted ` +
+  `${S.rule_accepted} rule-feedback run(s) and ${S.gen_accepted} generic run(s).`;
+
+document.getElementById('shows').innerHTML = [
+  `The period and line-item rules separate the three groups: correct answers pass, known errors fail with the exact ` +
+  `mismatch, and abstentions pass only when the evidence is really missing or the gap is a real line-item gap.`,
+  `No false alarm on the ${S.fa_n} answers graded correct in Dr. Liu's review; on most of them (${S.fa_norule}) no rule ` +
+  `applies, so the verifier stays silent rather than guessing.`,
+  `The rule message is what moves a small model: with generic feedback ${S.gen_answered} of ${S.runs} repairs ended in an ` +
+  `answer, with rule feedback ${S.rule_answered} of ${S.runs}, and ${S.rule_ref} agreed with the reference.`,
+  `Getting the answer right is easier than citing it right: only ${S.rule_full} repair had both a filing-supported answer ` +
+  `and only the right passages cited; the others kept the outlook sentence or the wrong year label.`,
+].map(t => `<li>${esc(t)}</li>`).join('');
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@ verified number. Next steps for Stavan are in [`HANDOFF.md`](HANDOFF.md).
 
 ## 1. The project in five lines
 
-- **Name:** XBRL Leaderboard. Supervisor: Prof. Xiao-Yang (Yanglet) Liu. Team: Dev Gaglani (Windows
+- **Name:** XBRL Leaderboard. Supervisor: Dr. Xiao-Yang (Yanglet) Liu. Team: Dev Gaglani (Windows
   laptop, evaluation lead) and Stavan Desai (Apple M4 Mac, page lead).
 - **Question:** what can small open-weight models (1.5B–8B) do on XBRL tasks on an ordinary laptop,
   where do they fail, and what does each answer cost in time and memory?
@@ -23,7 +23,7 @@ verified number. Next steps for Stavan are in [`HANDOFF.md`](HANDOFF.md).
 
 | Date | What happened |
 |---|---|
-| 26 Oct | Prof. Liu's first request |
+| 26 Oct | Dr. Liu's first request |
 | 12 Nov | He asks for a focused 2-page proposal |
 | 15 Nov | He reframes it as the "XBRL Leaderboard": one task, two models, a simple working page |
 | 15 Nov | Proposal v4 and the first demo page (now in `proposal/archive/`) |
@@ -32,7 +32,7 @@ verified number. Next steps for Stavan are in [`HANDOFF.md`](HANDOFF.md).
 | 17–18 Nov | Dev: all Windows runs and profiles, four extra models, calculation, page v2, proposal v5, Pages workflow, these docs |
 | 23–24 Nov | Dev: last three calculation runs with `safe_run.py` (all seven models on the page), calculation profiles for all seven models (7–8B with pauses after a restart) |
 | 24 Nov | Stavan: Mac profiles for the four extra models (all seven now profiled on both laptops). Dev merged `stavan/next`, reran every check, tagged `v0.1`; proposal v6 |
-| 25 Nov | Reply-all sent to Prof. Liu: page and code links, proposal v6, five bullets on what changed. Waiting for his answer on next steps |
+| 25 Nov | Reply-all sent to Dr. Liu: page and code links, proposal v6, five bullets on what changed. Waiting for his answer on next steps |
 
 ## 3. Tasks and conditions
 
@@ -233,7 +233,7 @@ With tools every model is faster: it writes one short expression instead of work
   candidate.
 - We report our scorer and note the official number.
 - No FinCL scorer exists in the public FinBen or leaderboard repositories (searched 16 Nov). That is an
-  open question for Prof. Liu.
+  open question for Dr. Liu.
 
 ## 5. Where everything is
 
@@ -254,7 +254,7 @@ With tools every model is faster: it writes one short expression instead of work
 
 **Never commit:**
 - FinanceBench data or outputs (CC-BY-NC; `*filing_qa*` is gitignored);
-- Prof. Liu's documents (`docs/references/`, gitignored);
+- Dr. Liu's documents (`docs/references/`, gitignored);
 - any secrets.
 
 ## 6. Hosting status
@@ -263,10 +263,10 @@ With tools every model is faster: it writes one short expression instead of work
   - The workflow `.github/workflows/pages.yml` republishes `demo/` on every push to `master` that
     changes `demo/`.
   - The repository was already public, so the page exposes nothing new.
-- **Link sent to Prof. Liu on 25 Nov 2026** (Reply-all on his 16 Nov thread, with proposal v6 attached). Waiting for his reply on the open questions (Section 7).
+- **Link sent to Dr. Liu on 25 Nov 2026** (Reply-all on his 16 Nov thread, with proposal v6 attached). Waiting for his reply on the open questions (Section 7).
 - After each publish, run `scripts/page_text.py` on the live address, then `verify_demo_page.py`.
 
-## 7. Open questions (for Prof. Liu)
+## 7. Open questions (for Dr. Liu)
 
 1. Is there a FinTagging task file in the group's evaluation suite that we should use instead of
    FinTagging's own code?

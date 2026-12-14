@@ -1,6 +1,6 @@
 # Hosting proposal for the XBRL Leaderboard page
 
-Status: proposal. Nothing is published yet, and no link goes to Prof. Liu until Dev and Stavan agree.
+Status: proposal. Nothing is published yet, and no link goes to Dr. Liu until Dev and Stavan agree.
 
 ## What has to be hosted
 
@@ -66,7 +66,7 @@ no database. `data.js` is written by `scripts/build_demo.py` from the saved mode
 
 ## Recommendation
 
-Start with GitHub Pages. Move to, or mirror on, a Hugging Face Space if Prof. Liu wants the page under the
+Start with GitHub Pages. Move to, or mirror on, a Hugging Face Space if Dr. Liu wants the page under the
 group's organisation.
 
 ## Before publishing
@@ -78,5 +78,5 @@ group's organisation.
   - Nothing from FinanceBench (CC-BY-NC) is in `demo/`. The filing-QA outputs are also kept out of the
     repository by `.gitignore`.
 - **This repository has no `LICENSE` file.** We need to choose one before we ask others to reuse the code.
-- **Questions for Prof. Liu:** should the page live under our repository or under the group's
+- **Questions for Dr. Liu:** should the page live under our repository or under the group's
   organisation, and who reviews changes to it?

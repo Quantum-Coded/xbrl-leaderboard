@@ -143,7 +143,7 @@ SHOWN_CANDIDATES = 5
 
 
 def two_model(test, fincl, audit):
-    """Prof. Liu's 3 Dec request: two models, the same 484 items, accuracy + latency + peak memory from ONE
+    """Dr. Liu's 3 Dec request: two models, the same 484 items, accuracy + latency + peak memory from ONE
     profiled run each (scripts/run_two_model.sh). Returns None until all four profile files exist."""
     prof = Path(os.environ.get("TWO_MODEL_PROFILE_DIR") or ROOT / "results/profile/rtx-4050-laptop-gpu")
     files = {(m, t): prof / f"{m}__{t}__n{len(fincl)}.json" for m, _ in TWO_MODELS for t, _ in TWO_TRACKS}

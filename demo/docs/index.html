@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XBRL Leaderboard &mdash; XBRL Leaderboard 0.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=10f1778b"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Overview" href="intro/overview.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            XBRL Leaderboard
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="intro/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro/setup.html">Setup</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Leaderboard</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="leaderboard/tasks.html">Leaderboard tasks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Verifier</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="verifier/rules.html">The rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verifier/usage.html">Using the verifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verifier/repair.html">Repair with Mellea</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verifier/results.html">Milestone 1 results</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contest</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contest/verifier_track.html">Verifier track (draft)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">XBRL Leaderboard</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">XBRL Leaderboard</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/Quantum-Coded/xbrl-leaderboard/blob/main/docs/source/index.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="xbrl-leaderboard">
+<h1>XBRL Leaderboard<a class="headerlink" href="#xbrl-leaderboard" title="Link to this heading"></a></h1>
+<p>What can small, open-weight AI models (8B parameters or less, run on a laptop) do on financial-reporting tasks, and
+can they <em>check</em> the answers of frontier models against the filing?</p>
+<p>This documentation covers two parts:</p>
+<ul class="simple">
+<li><p><strong>The leaderboard:</strong> small models on XBRL concept tagging (FinTagging) and formula calculation (XBRL-Agent),
+with accuracy, cost and failure analysis. Results page: <a class="reference external" href="https://quantum-coded.github.io/xbrl-leaderboard/">https://quantum-coded.github.io/xbrl-leaderboard/</a></p></li>
+<li><p><strong>The verifier:</strong> small, deterministic checks that implement explicit financial rules (fiscal period, line item,
+grounding) and judge saved FinanceBench answers, plus a Mellea Instruct-Validate-Repair test of whether the rule
+messages help a small model repair an answer.</p></li>
+</ul>
+<p>The work is supervised by Dr. Xiao-Yang Liu (FinAI Lab). It is by Dev Gaglani and Stavan Desai.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="intro/overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="intro/overview.html#motivation">Motivation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intro/overview.html#two-measures-kept-apart">Two measures, kept apart</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="intro/setup.html">Setup</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="intro/setup.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intro/setup.html#data">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="intro/setup.html#tests">Tests</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Leaderboard</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="leaderboard/tasks.html">Leaderboard tasks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="leaderboard/tasks.html#tagging-fintagging-concept-linking">Tagging (FinTagging, concept linking)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="leaderboard/tasks.html#calculation-xbrl-agent">Calculation (XBRL-Agent)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="leaderboard/tasks.html#checker-test">Checker test</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Verifier</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="verifier/rules.html">The rules</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="verifier/rules.html#g-grounding">G: grounding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verifier/rules.html#y-fiscal-period">Y: fiscal period</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verifier/rules.html#p-line-item">P: line item</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verifier/rules.html#combining-the-rules">Combining the rules</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verifier/usage.html">Using the verifier</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="verifier/usage.html#files-period-rule">Files (<code class="docutils literal notranslate"><span class="pre">period_rule/</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verifier/repair.html">Repair with Mellea</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verifier/results.html">Milestone 1 results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="verifier/results.html#verdicts-on-the-test-set">Verdicts on the test set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verifier/results.html#repair-generic-vs-rule-feedback">Repair: generic vs rule feedback</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contest</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contest/verifier_track.html">Verifier track (draft)</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="intro/overview.html" class="btn btn-neutral float-right" title="Overview" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Dev Gaglani and Stavan Desai.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

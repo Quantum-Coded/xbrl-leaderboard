@@ -5,64 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XBRL Leaderboard</title>
 <style>
-:root{--bg:#0b100e;--panel:#111815;--line:#21302a;--text:#e7eeea;--muted:#8fa199;--accent:#4fd6a4;--red:#ef6b6b;--chip:#1a2521}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:32px 16px}
-h1{font-size:32px;margin:0 0 6px;letter-spacing:-.02em}
-.lede{color:var(--muted);margin:0 0 18px;max-width:780px}
-h2{font-size:17px;margin:28px 0 10px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th{font-size:12px;color:var(--muted);text-align:left;padding:10px 14px;font-weight:600;vertical-align:bottom}
-td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
-th.r,td.r{text-align:right}
-.acc{font-weight:700;white-space:nowrap}
-.best{color:var(--accent)}
-.sub{display:block;color:var(--muted);font-size:12px;font-weight:400;white-space:nowrap}
-.orc{color:var(--muted)}
-.dim{color:var(--muted);font-size:13px}
-.note{color:var(--muted);font-size:13px;padding:10px 14px;border-top:1px solid var(--line)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stack{display:grid;gap:14px}
-td.r,td:first-child{white-space:nowrap}
-.tabs{display:flex;gap:8px;margin:4px 0 6px}
-.tabs button{background:var(--chip);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;cursor:pointer}
-.tabs button[aria-selected=true]{color:var(--bg);background:var(--accent);border-color:var(--accent);font-weight:700}
-.panel[hidden]{display:none}
-.hw{padding:12px 14px 4px}
-.hw b{font-size:15px}
-.ex{padding:16px}
-.ex .top{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
-.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;height:fit-content}
-.pass{background:#0f2a20;color:var(--accent)} .fail{background:#2e1414;color:var(--red)}
-.row{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#151e1a;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:10px;overflow-wrap:anywhere}
-.kv{display:grid;grid-template-columns:105px 1fr;gap:5px 10px;font-size:13px}
-.kv span:nth-child(odd){color:var(--muted)}
-.kv code{font-size:12.5px;word-break:break-all}
-.prompt{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;background:#151e1a;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px}
-.prompt .q{color:var(--accent)}
-.items{font-size:12px}.items td{vertical-align:top}.items td.q{min-width:280px;max-width:420px;overflow-wrap:anywhere}.items td code{overflow-wrap:anywhere;word-break:break-all}.items td:nth-child(n+4){min-width:160px}.items td:nth-child(5){min-width:0}
-#itemtable:not(.open) tr.more{display:none}
-#moreitems summary{cursor:pointer;margin-top:10px}
-#itemfilter{background:#151e1a;color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
-.lede a,.refs a,.note a,.card p a{color:var(--accent)}
-.card p{margin:0 0 8px}
-.refs{color:var(--muted);font-size:13px;margin:6px 0 0;padding-left:0;list-style:none}
-.refs li{margin:3px 0}
-.stat{padding:16px}
-.stat .n{font-size:28px;font-weight:800}
-.stat p{margin:4px 0 0;color:var(--muted);font-size:13px}
-@media (max-width:760px){.two{grid-template-columns:1fr}}
+/* Design: black canvas, white type, uppercase condensed display (D-DIN, falling back to Arial Narrow), hairlines,
+   ghost pill buttons; no accent colour. Shared with milestone1.html via site.css. */
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="wrap">
+  <nav class="nav"><span>XBRL Leaderboard</span><span><a href="./" aria-current="page">Leaderboard</a><a href="milestone1.html">Milestone 1</a><a href="docs/index.html">Docs</a><a href="https://github.com/Quantum-Coded/xbrl-leaderboard">Code</a></span></nav>
+  <div class="hero">
+  <p class="eyebrow">Small open-weight models on financial reporting</p>
   <h1>XBRL Leaderboard</h1>
   <p class="lede" id="lede"></p>
+  </div>
   <div class="tabs" role="tablist">
     <button role="tab" id="t-tag" aria-selected="true" onclick="show('tag')">Tagging</button>
     <button role="tab" id="t-calc" aria-selected="false" onclick="show('calc')">Calculation</button>
+    <button role="tab" id="t-ver" aria-selected="false" onclick="show('ver')">Verifier</button>
   </div>
 
   <section class="panel" id="p-tag">
@@ -92,6 +51,15 @@ td.r,td:first-child{white-space:nowrap}
     <div id="calc-cost"></div>
   </section>
 
+  <section class="panel" id="p-ver" hidden>
+    <h2>Verifier: small rule checks on saved answers</h2>
+    <p class="lede">Plain-Python rules check saved FinanceBench answers against the filing: <b>G</b> grounding,
+      <b>Y</b> fiscal period, <b>P</b> line item. A rule rejects only a proven violation (FinVerify <a href="#refs">[7]</a>);
+      failed answers are repaired in Mellea <a href="#refs">[8]</a> with generic or rule feedback.</p>
+    <div class="stats" id="ver-stats"></div>
+    <p style="margin-top:24px"><a class="btn" href="milestone1.html">Milestone 1 results</a></p>
+  </section>
+
   <h2 id="refs">References</h2>
   <ol class="refs">
     <li>[1] Y. Wang et al. FinTagging: Benchmarking LLMs for Extracting and Structuring Financial Information.
@@ -107,16 +75,22 @@ td.r,td:first-child{white-space:nowrap}
       <a href="https://doi.org/10.1561/1500000019">doi:10.1561/1500000019</a>.</li>
     <li>[5] B. Efron and R. J. Tibshirani. An Introduction to the Bootstrap. Chapman &amp; Hall, 1994.</li>
   </ol>
-  <details class="dim"><summary style="cursor:pointer">Show 1 more reference</summary>
+  <details class="dim"><summary style="cursor:pointer">Show 4 more references</summary>
   <ol class="refs">
     <li>[6] P. Belcak et al. Small Language Models are the Future of Agentic AI.
       <a href="https://arxiv.org/abs/2506.02153">arXiv:2506.02153</a>.</li>
+    <li>[7] M. Guan, Q. Chen, G. Meng and X.-Y. Liu. FinVerify: A Verification Framework for Financial Agents.
+      <a href="https://arxiv.org/abs/2611.20423">arXiv:2611.20423</a>.</li>
+    <li>[8] Mellea. Write custom verifiers. <a href="https://docs.mellea.ai/how-to/write-custom-verifiers">docs.mellea.ai</a>.</li>
+    <li>[9] P. Islam et al. FinanceBench: A New Benchmark for Financial Question Answering.
+      <a href="https://arxiv.org/abs/2311.11944">arXiv:2311.11944</a> (data CC BY-NC 4.0; questions are referred to by id only).</li>
   </ol></details>
   <p class="dim" style="margin-top:18px">
   Code, saved model answers and the commands to re-check every number:
-  <a style="color:var(--accent)" href="https://github.com/Quantum-Coded/xbrl-leaderboard">github.com/Quantum-Coded/xbrl-leaderboard</a>.</p>
+  <a href="https://github.com/Quantum-Coded/xbrl-leaderboard">github.com/Quantum-Coded/xbrl-leaderboard</a>.</p>
 </div>
 
+<script src="verifier.js"></script>
 <script src="data.js?v=d4f2e3eef5"></script>
 <script>
 const D = window.DEMO_DATA, T = D.task, C = D.calc;
@@ -126,8 +100,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const all = /[?&]all\b/.test(location.search);   // ?all shows every panel at once (used by the page check)
 
 function show(id) {
-  for (const p of ['tag', 'calc']) {
-    document.getElementById('p-' + p).hidden = !all && p !== id;
+  for (const p of ['tag', 'calc', 'ver']) {
+    // ?all (the page check of the leaderboard numbers) shows the two leaderboard tabs; the Verifier tab's numbers
+    // come from verifier.js, generated by period_rule/make_tables.py from the saved results
+    document.getElementById('p-' + p).hidden = (all && p !== 'ver') ? false : p !== id;
     document.getElementById('t-' + p).setAttribute('aria-selected', p === id);
   }
   try { localStorage.setItem('xbrl-tab', id); } catch (e) {}
@@ -207,7 +183,7 @@ if (TM) {
       TM.rows.filter(r => r.condition === 'tools_noorac').map(r => `<td>${cell(it[r.model_key + '__tools_noorac'])}</td>`).join('') + `</tr>`;
     allBox.innerHTML = `
     <h2>All ${IT.length} questions</h2>
-    <div class="card"><p class="dim">Every question with its correct concept and both models' answers in the Search setting (green = correct).
+    <div class="card"><p class="dim">Every question with its correct concept and both models' answers in the Search setting (white = correct, grey and struck through = wrong).
       <b>Rank</b> is the correct concept's position among the ${T.candidates} search candidates (&ndash; = not among them).
       All answers, the No tools setting included, are in the downloadable file ${csvLink}.</p>
       <input id="itemfilter" placeholder="Filter by any word, e.g. Revenue" style="margin:10px 0;width:100%" hidden>
@@ -338,8 +314,21 @@ if (C.cost) {
 
 let start = 'tag';
 try { start = localStorage.getItem('xbrl-tab') || 'tag'; } catch (e) {}
+if (location.hash === '#tagging') start = 'tag';
 if (location.hash === '#calc') start = 'calc';
-show(start === 'calc' ? 'calc' : 'tag');
+if (location.hash === '#verifier') start = 'ver';
+show(['calc', 'ver'].includes(start) ? start : 'tag');
+
+// ---- Verifier tab: three headline numbers; the full tables are on milestone1.html (data: verifier.js)
+(function () {
+  const V = window.VERIFIER_DATA; if (!V) { document.getElementById('t-ver').hidden = true; return; }
+  const S = V.summary;
+  document.getElementById('ver-stats').innerHTML = [
+    [`${S.right}/${S.n}`, 'saved answers given the expected verdict (correct answers, known errors, insufficient evidence)'],
+    [`${S.fa_fail}/${S.fa_n}`, "answers graded correct in Dr. Liu's 150-question review that the verifier rejected"],
+    [`${S.rule_full} vs ${S.gen_full}`, `fully correct repairs with rule vs generic feedback (${S.runs} runs each, same evidence and budget)`],
+  ].map(([n, t]) => `<div class="card stat"><div class="n">${n}</div><p>${t}</p></div>`).join('');
+})();
 </script>
 </body>
 </html>

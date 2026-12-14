@@ -32,9 +32,9 @@ These apply to both of us and to both our Claudes. They are from `IMPLEMENTATION
    - Each of us works on our own branch.
    - No AI attribution lines in commits.
    - The repo https://github.com/Quantum-Coded/xbrl-leaderboard is **public** so that you can clone it.
-     So never commit secrets, Prof. Liu's documents, or FinanceBench data or outputs (CC-BY-NC).
+     So never commit secrets, Dr. Liu's documents, or FinanceBench data or outputs (CC-BY-NC).
    - Push only to your own branch. `master` changes only when both of us agree.
-8. **Writing for Prof. Liu** is short, plain and to the point.
+8. **Writing for Dr. Liu** is short, plain and to the point.
    - Always **Reply all**, so that Dev, Stavan and the professor all stay on the thread.
 
 ---
@@ -44,11 +44,11 @@ These apply to both of us and to both our Claudes. They are from `IMPLEMENTATION
 | When | What happened | Where it lives |
 |---|---|---|
 | From 17 Oct 2026 | **Task 1.** We reproduced the COLING-2025 Regulations Challenge (arXiv 2412.11159) locally. We rebuilt the unpublished scorer and calibrated it against the paper. We found 95 validation items leaking into test. We kept "paper" and "ours" scores apart. We audited the LLM judge against human labels. We showed that tools help small models more than fine-tuning. | Separate repo `research-intern/regulations-challenge/` (GitHub `Quantum-Coded/llm-finance`) |
-| 26–29 Oct | Prof. Liu (26 Oct email) asked us to review the resources and propose a manageable first version. He asked for overlapping questions to be handled, and for published scores to be kept apart from reproduced ones. We wrote `PLAN.md`, which combines 5 sources and measures the overlap between them. | `PLAN.md`, `overlap_check.py` |
+| 26–29 Oct | Dr. Liu (26 Oct email) asked us to review the resources and propose a manageable first version. He asked for overlapping questions to be handled, and for published scores to be kept apart from reproduced ones. We wrote `PLAN.md`, which combines 5 sources and measures the overlap between them. | `PLAN.md`, `overlap_check.py` |
 | Late Oct to early Nov | We built the benchmark harness, phases 0–10 in `IMPLEMENTATION_PLAN.md`. | `fineval/`, `tests/`, `site/` (an early React site, now superseded by `demo/`), `report/`; git history `d5f84ea` to `5193313` |
 | Early to mid Nov | He asked for a focused 2-page proposal. Version 3 asked how much FinCL error comes from **retrieval vs selection**. It went through two reviewer passes and gained the type-filter analysis. | `proposal/archive/proposal_v3_retrieval_or_selection.*`, `scripts/type_filter_coverage.py` |
-| 15 Nov | **Reframe.** Prof. Liu sent `XBRL_Leaderboard_Student_Guide.pdf`. The project is now the **XBRL Leaderboard**: one task, two models, a simple working page, and retrieval vs selection kept only as the failure analysis. We should reuse the group's resources. We built the minimal demo page, a script that checks every number on it, and a new 2-page proposal with a screenshot. | `demo/`, `scripts/build_demo.py`, `scripts/verify_demo_page.py`, `proposal/proposal.{tex,pdf}`, `proposal/demo_screenshot.png` |
-| 16 Nov | **Second feedback from Prof. Liu** on that proposal. It drives the plan below (Section 5). | This file |
+| 15 Nov | **Reframe.** Dr. Liu sent `XBRL_Leaderboard_Student_Guide.pdf`. The project is now the **XBRL Leaderboard**: one task, two models, a simple working page, and retrieval vs selection kept only as the failure analysis. We should reuse the group's resources. We built the minimal demo page, a script that checks every number on it, and a new 2-page proposal with a screenshot. | `demo/`, `scripts/build_demo.py`, `scripts/verify_demo_page.py`, `proposal/proposal.{tex,pdf}`, `proposal/demo_screenshot.png` |
+| 16 Nov | **Second feedback from Dr. Liu** on that proposal. It drives the plan below (Section 5). | This file |
 
 The website design reference is **conductbenchmark.com** (FinCon Bench): a dark theme, one clear
 question, a bar ranking, a worked example and insight cards. Its code is at
@@ -87,7 +87,7 @@ PLAN.md, IMPLEMENTATION_PLAN.md   original scope and phase plan with exit tests
 - `models/`: Dev's QLoRA weights, 5.8 GB, not needed.
 - `results/generations/*filing_qa*`. These are FinanceBench-derived outputs, and FinanceBench is
   CC-BY-NC, so they stay out of this public repo.
-- Prof. Liu's `XBRL_Leaderboard_Student_Guide.pdf`. It is his document, so it is not in the public
+- Dr. Liu's `XBRL_Leaderboard_Student_Guide.pdf`. It is his document, so it is not in the public
   repo; you have it from his email, or Dev can forward it.
 
 All other model outputs **are** committed, so the demo can be rebuilt and checked without a GPU.
@@ -201,7 +201,7 @@ and `demo/data.js`.
 
 ---
 
-## 5. Prof. Liu's latest feedback (16 Nov), point by point
+## 5. Dr. Liu's latest feedback (16 Nov), point by point
 
 | His point | What it means for us | Who |
 |---|---|---|
@@ -239,7 +239,7 @@ and `demo/data.js`.
   - The paper argues but does not measure, and B2 says task-specific measurement is missing.
   - The XBRL Leaderboard supplies that measurement for one finance domain: where 3–8B local models
     already work, where they fail (retrieval vs selection), and what they cost in latency and memory.
-  - Later, if Prof. Liu wants it, the S4–S5 step (QLoRA on the train split) maps onto Dev's existing
+  - Later, if Dr. Liu wants it, the S4–S5 step (QLoRA on the train split) maps onto Dev's existing
     QLoRA scripts.
 
 ---
@@ -262,8 +262,8 @@ and `demo/data.js`.
 **Files in the repo.**
 
 1. This file.
-2. `proposal/proposal.pdf`: the current 2-page proposal, the version Prof. Liu commented on.
-3. `XBRL_Leaderboard_Student_Guide.pdf`: Prof. Liu's guide, from his 15 Nov email. It is not in the
+2. `proposal/proposal.pdf`: the current 2-page proposal, the version Dr. Liu commented on.
+3. `XBRL_Leaderboard_Student_Guide.pdf`: Dr. Liu's guide, from his 15 Nov email. It is not in the
    repo. It is in Dev's reference zip (`xbrl_leaderboard_refs.zip`), along with his emails word for word;
    unzip it into `docs/references/`, which is gitignored.
 4. `demo/index.html` (run it, Section 9) and `scripts/build_demo.py`, `scripts/verify_demo_page.py`.
@@ -280,7 +280,7 @@ and `demo/data.js`.
 - FinAuditing (a later task): https://arxiv.org/abs/2510.08886
 - Open FinLLM Leaderboard (hosting target): arXiv 2501.10963
 - Evaluation and benchmarking suite for financial LLMs and agents: https://arxiv.org/abs/2602.19073
-  (most likely the "FinAI Evals Suite" that Prof. Liu's 15 and 16 Nov emails call the group's
+  (most likely the "FinAI Evals Suite" that Dr. Liu's 15 and 16 Nov emails call the group's
   evaluation code; TO VERIFY)
 - FinBen (group evaluation code): arXiv 2402.12659, https://huggingface.co/papers/2402.12659
 - COLING-2025 Regulations Challenge (our Task 1): https://arxiv.org/abs/2412.11159
@@ -385,7 +385,7 @@ tools. First finish the Llama closed run that stopped at 843/1000.
 **S2. Reuse the group's evaluation code.**
 - **Done by Dev on branch `dev/next` (16 Nov):** `scripts/scorer_check_fincl.py` and
   `results/scorer_check/README.md`. Still open: finding the FinAI Evals Suite code.
-- Prof. Liu's emails name the group's **FinAI Evals Suite**. First find its code repo, using the
+- Dr. Liu's emails name the group's **FinAI Evals Suite**. First find its code repo, using the
   paper above, FinBen and the guide PDF, and check whether it has a FinTagging or FinCL task. If it
   does, use that. Otherwise use FinTagging's official FinCL evaluation code in the pinned repo.
 - Run it, unchanged, on our saved outputs (`results/generations/*concept_tagging*`, FinCL items) and
@@ -415,7 +415,7 @@ tools. First finish the Llama closed run that stopped at 843/1000.
 - Check licences:
   - FinTagging: MIT code, CC-BY-4.0 data; attribution is fine.
   - FinanceBench: CC-BY-NC. Keep it **out**.
-- **No link goes to Prof. Liu until both of us agree.**
+- **No link goes to Dr. Liu until both of us agree.**
 
 **S5. FINOS integration, kept small.**
 - Read `finos-labs/Open-Financial-LLMs-Leaderboard`. Write half a page on the smallest change that
@@ -433,7 +433,7 @@ tools. First finish the Llama closed run that stopped at 843/1000.
   - mention the small-model framing and the SLM paper;
   - add the code versions;
   - update the help list.
-- Draft a short **Reply all** to Prof. Liu covering:
+- Draft a short **Reply all** to Dr. Liu covering:
   - the oracle answer and the no-oracle numbers;
   - the 3B model with latency and memory;
   - the scorer cross-check;
