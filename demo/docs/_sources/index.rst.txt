@@ -12,7 +12,7 @@ This documentation covers two parts:
   grounding) and judge saved FinanceBench answers, plus a Mellea Instruct-Validate-Repair test of whether the rule
   messages help a small model repair an answer.
 
-The work is supervised by Dr. Xiao-Yang Liu (FinAI Lab). It is by Dev Gaglani and Stavan Desai.
+The work is supervised by Dr. Xiao-Yang Liu, `FinAI Lab, Columbia University <https://openfin.engineering.columbia.edu/>`_. It is by Dev Gaglani and Stavan Desai.
 
 .. toctree::
    :maxdepth: 2

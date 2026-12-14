@@ -33,9 +33,9 @@ pre.cmd{background:#000;border:1px solid var(--line);border-radius:4px;padding:1
   <div class="hero">
     <p class="eyebrow">Small verifiers for financial rules · 14 December 2026</p>
     <h1>Milestone 1</h1>
-    <p class="lede">A deterministic verifier checks saved FinanceBench answers against the filing for the right fiscal
+    <p class="lede">A deterministic verifier checks saved FinanceBench <a href="#refs">[1]</a> answers against the filing for the right fiscal
       period and the right line item, and its messages are used as feedback to repair failed answers with a small local
-      model in Mellea. Work by Dev Gaglani and Stavan Desai, supervised by Dr. Xiao-Yang Liu (FinAI Lab).</p>
+      model in Mellea <a href="#refs">[3]</a>. Work by Dev Gaglani and Stavan Desai, supervised by Dr. Xiao-Yang Liu, <a href="https://openfin.engineering.columbia.edu/">FinAI Lab, Columbia University</a>.</p>
   </div>
 
   <div class="stats stats4" id="stats"></div>
@@ -60,7 +60,7 @@ pre.cmd{background:#000;border:1px solid var(--line);border-radius:4px;padding:1
     <div class="card"><div class="l">Y</div><h3>Fiscal period</h3><p>The year-end and the company's own label are
       read from the full filing (Ulta's fiscal 2022 ended January 28, 2023 = FY2023). Cited facts must have the
       requested period: quarter vs. year-to-date vs. year, actual vs. outlook. An abstention that blames a period the
-      filing reports under another label fails.</p></div>
+      filing reports under another label fails. Period conventions follow XBRL <a href="#refs">[4]</a>.</p></div>
     <div class="card"><div class="l">P</div><h3>Line item (new)</h3><p>The item reported must be the item asked, not
       a combined amount that only includes it (wages vs. "store payroll and benefits"), the combined passage must be
       cited, and the direction must match the filing ("deleverage" = rose as a percent of net sales).</p></div>
@@ -75,7 +75,8 @@ pre.cmd{background:#000;border:1px solid var(--line);border-radius:4px;padding:1
 
   <h2>Table 2 · Repair: generic vs. rule feedback</h2>
   <p class="lede">The small model gets the same instructions the frontier model got, the same supplied pages, the
-    saved Astra answer that failed, and feedback; Mellea MultiTurnStrategy, retry budget 3, temperature 0, seed 0.
+    saved Astra answer that failed, and feedback; Mellea MultiTurnStrategy <a href="#refs">[3]</a>, retry budget 3, temperature 0, seed 0,
+    with Qwen3-8B <a href="#refs">[5]</a> and Llama-3.1-8B <a href="#refs">[6]</a> run locally in Ollama <a href="#refs">[7]</a>.
     The two arms differ only in the feedback text: generic ("The previous answer did not pass verification. Try
     again.") or the verifier's message. The final answer is scored against the filing and against the reference
     answer separately.</p>
@@ -107,14 +108,21 @@ python period_rule/repair_text.py qwen3:8b    00601,00603,00605,00606 milestone1
 python period_rule/repair_text.py llama3.1:8b 00601,00603,00605,00606 milestone1_repair_runs.jsonl
 python period_rule/make_tables.py                     # Table 2 and this page's data
 python -m pytest period_rule/tests -q                 # unit tests</pre>
+  <p class="dim">The documentation follows the layout of the FinLoRA documentation <a href="#refs">[8]</a>. Answers graded correct come from
+    Dr. Liu's review of 150 GPT-6.3 Astra answers <a href="#refs">[9]</a>.</p>
   <p><a class="btn" href="docs/index.html">Documentation</a>&nbsp;&nbsp;<a class="btn" href="https://github.com/Quantum-Coded/xbrl-leaderboard/tree/master/period_rule">Verifier code</a></p>
 
   <h2 id="refs">References</h2>
   <ol class="refs">
-    <li>[1] P. Islam et al. FinanceBench: A New Benchmark for Financial Question Answering. <a href="https://arxiv.org/abs/2311.11944">arXiv:2311.11944</a>.</li>
-    <li>[2] M. Guan, Q. Chen, G. Meng and X.-Y. Liu. FinVerify: A Verification Framework for Financial Agents. <a href="https://arxiv.org/abs/2611.20423">arXiv:2611.20423</a>.</li>
-    <li>[3] Mellea. Write custom verifiers. <a href="https://docs.mellea.ai/how-to/write-custom-verifiers">docs.mellea.ai</a>.</li>
+    <li>[1] P. Islam et al. FinanceBench: A New Benchmark for Financial Question Answering. <a href="https://arxiv.org/abs/2311.11944">arXiv:2311.11944</a>, 2023. Data CC BY-NC 4.0.</li>
+    <li>[2] M. Guan, Q. Chen, G. Meng and X.-Y. Liu. FinVerify: A Verification Framework for Financial Agents. <a href="https://arxiv.org/abs/2611.20423">arXiv:2611.20423</a>, 2026.</li>
+    <li>[3] Mellea. Write custom verifiers. <a href="https://docs.mellea.ai/how-to/write-custom-verifiers">docs.mellea.ai</a>; code: <a href="https://github.com/generative-computing/mellea">github.com/generative-computing/mellea</a>.</li>
     <li>[4] XBRL International. Dates in XBRL. <a href="https://www.xbrl.org/dates-in-xbrl/">xbrl.org/dates-in-xbrl</a>.</li>
+    <li>[5] Qwen Team. Qwen3 Technical Report. <a href="https://arxiv.org/abs/2505.09388">arXiv:2505.09388</a>, 2025.</li>
+    <li>[6] Llama Team, AI @ Meta. The Llama 3 Herd of Models. <a href="https://arxiv.org/abs/2407.21783">arXiv:2407.21783</a>, 2024.</li>
+    <li>[7] Ollama. <a href="https://ollama.com">ollama.com</a>.</li>
+    <li>[8] FinLoRA documentation. <a href="https://finlora-docs.readthedocs.io/en/latest/">finlora-docs.readthedocs.io</a>.</li>
+    <li>[9] X.-Y. Liu. Review of 150 GPT-6.3 Astra answers on FinanceBench. Unpublished, shared with the authors, December 2026.</li>
   </ol>
   <footer>Code under the MIT licence; data keeps its sources' licences.</footer>
 </div>
